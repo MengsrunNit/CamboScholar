@@ -3,7 +3,22 @@ import type { Resource } from "./types";
 
 export const pageSize = 12;
 
-export type SearchResult = { items: Resource[]; total: number; page: number; totalPages: number };
+export type SearchResult = {
+  /** The resources on this page, newest year first */
+  items: Resource[];
+  total: number;
+  /** Matches per year, counted over all pages */
+  yearTotals: Record<number, number>;
+  page: number;
+  totalPages: number;
+};
+
+/** Splits a page into runs of the same year, keeping the order */
+export function groupByYear(items: Resource[]): { year: number; items: Resource[] }[] {
+  const groups = new Map<number, Resource[]>();
+  for (const item of items) groups.set(item.year, [...(groups.get(item.year) ?? []), item]);
+  return [...groups].map(([year, items]) => ({ year, items }));
+}
 
 /** The API must normalize the same way (MVP plan, section 4, Khmer search) */
 export const normalize = (text: string) =>
@@ -22,6 +37,7 @@ export function searchResources(all: Resource[], query: LibraryQuery): SearchRes
   const matches = all.filter(
     (r) =>
       (!words || [r.title, r.description, r.author].some((text) => normalize(text).includes(words))) &&
+      (query.year === null || r.year === query.year) &&
       oneOf(query.subject, r.subject) &&
       oneOf(query.category, r.category) &&
       (query.level.length === 0 || r.levels.some((level) => query.level.includes(level))) &&
@@ -29,11 +45,17 @@ export function searchResources(all: Resource[], query: LibraryQuery): SearchRes
   );
 
   const collator = new Intl.Collator(["km", "en"]);
+  // Always grouped by year, latest first. The sort choice orders resources within a year
   matches.sort(
-    query.sort === "title"
-      ? (a, b) => collator.compare(a.title, b.title)
-      : (a, b) => b.publishedAt.localeCompare(a.publishedAt),
+    (a, b) =>
+      b.year - a.year ||
+      (query.sort === "title"
+        ? collator.compare(a.title, b.title)
+        : b.publishedAt.localeCompare(a.publishedAt)),
   );
+
+  const yearTotals: Record<number, number> = {};
+  for (const { year } of matches) yearTotals[year] = (yearTotals[year] ?? 0) + 1;
 
   const totalPages = Math.max(1, Math.ceil(matches.length / pageSize));
   const page = Math.min(query.page, totalPages);
@@ -41,6 +63,7 @@ export function searchResources(all: Resource[], query: LibraryQuery): SearchRes
   return {
     items: matches.slice((page - 1) * pageSize, page * pageSize),
     total: matches.length,
+    yearTotals,
     page,
     totalPages,
   };

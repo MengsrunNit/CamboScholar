@@ -6,6 +6,7 @@ export const languageOptions: ResourceLanguage[] = ["km", "en", "bilingual"];
 
 export type LibraryQuery = Record<FilterKey, string[]> & {
   q: string;
+  year: number | null;
   sort: (typeof sortOptions)[number];
   page: number;
 };
@@ -23,9 +24,11 @@ export function parseQuery(params: SearchParams, taxonomy: Taxonomy): LibraryQue
   const slugs = (terms: Term[]) => terms.map((term) => term.slug);
   const sort = first(params.sort);
   const page = Number(first(params.page));
+  const year = first(params.year);
 
   return {
     q: first(params.q).trim().slice(0, 100),
+    year: /^\d{4}$/.test(year) ? Number(year) : null,
     subject: known(list(params.subject), slugs(taxonomy.subjects)),
     category: known(list(params.category), slugs(taxonomy.categories)),
     level: known(list(params.level), slugs(taxonomy.levels)),
@@ -42,10 +45,15 @@ export function toSearchString(query: LibraryQuery): string {
   for (const key of ["subject", "category", "level", "language"] as const) {
     for (const value of query[key]) params.append(key, value);
   }
+  if (query.year) params.set("year", String(query.year));
   if (query.sort !== "newest") params.set("sort", query.sort);
   if (query.page > 1) params.set("page", String(query.page));
   return params.toString();
 }
 
 export const activeFilterCount = (query: LibraryQuery) =>
-  query.subject.length + query.category.length + query.level.length + query.language.length;
+  query.subject.length +
+  query.category.length +
+  query.level.length +
+  query.language.length +
+  (query.year ? 1 : 0);

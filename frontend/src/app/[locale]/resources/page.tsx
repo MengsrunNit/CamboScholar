@@ -16,13 +16,16 @@ export default async function LibraryPage({ params, searchParams }: Props) {
   const { locale, t } = await getLocaleContext(params);
   const taxonomy = await resourceRepository.taxonomy();
   const query = parseQuery(await searchParams, taxonomy);
-  const result = await resourceRepository.search(query);
+  const [result, summary] = await Promise.all([
+    resourceRepository.search(query),
+    resourceRepository.summary(),
+  ]);
 
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-6">
       <SampleDataNotice text={t.resource.sampleData} />
       <h1 className="text-2xl font-semibold text-primary">{t.library.title}</h1>
-      <LibraryView locale={locale} t={t} taxonomy={taxonomy} query={query} result={result} />
+      <LibraryView locale={locale} t={t} taxonomy={taxonomy} query={query} result={result} summary={summary} />
     </main>
   );
 }

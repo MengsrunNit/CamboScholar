@@ -20,6 +20,8 @@ export type Resource = {
   levels: string[];
   licence: string;
   fileSizeBytes: number;
+  /** The year the material itself is from, not when it was added here */
+  year: number;
   /** ISO date */
   publishedAt: string;
 };

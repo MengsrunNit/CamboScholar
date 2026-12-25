@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mockResources, taxonomy } from "./mockData";
 import { parseQuery, toSearchString, type SearchParams } from "./query";
-import { searchResources } from "./search";
+import { groupByYear, searchResources } from "./search";
 
 const search = (params: SearchParams = {}) =>
   searchResources(mockResources, parseQuery(params, taxonomy));
@@ -63,12 +63,32 @@ describe("searchResources", () => {
     }
   });
 
-  it("sorts by newest unless title is chosen", () => {
-    const dates = search().items.map((r) => r.publishedAt);
-    expect(dates).toEqual([...dates].sort().reverse());
+  it("groups by year, latest first, and counts each year over all pages", () => {
+    const result = search();
+    const years = groupByYear(result.items).map((group) => group.year);
 
-    const titles = search({ sort: "title" }).items.map((r) => r.title);
-    expect(titles).toEqual([...titles].sort(new Intl.Collator(["km", "en"]).compare));
+    expect(years).toEqual([...years].sort((a, b) => b - a));
+    expect(years[0]).toBe(2025);
+    expect(result.yearTotals[2025]).toBe(mockResources.filter((r) => r.year === 2025).length);
+  });
+
+  it("orders within a year by the chosen sort", () => {
+    for (const group of groupByYear(search().items)) {
+      const dates = group.items.map((r) => r.publishedAt);
+      expect(dates).toEqual([...dates].sort().reverse());
+    }
+    for (const group of groupByYear(search({ sort: "title" }).items)) {
+      const titles = group.items.map((r) => r.title);
+      expect(titles).toEqual([...titles].sort(new Intl.Collator(["km", "en"]).compare));
+    }
+  });
+
+  it("filters by year and ignores a year that is not one", () => {
+    const result = search({ year: "2023" });
+
+    expect(result.items.every((r) => r.year === 2023)).toBe(true);
+    expect(result.total).toBeGreaterThan(0);
+    expect(search({ year: "soon" }).total).toBe(30);
   });
 
   it("shows the last page when asked for one beyond it", () => {

@@ -7,6 +7,8 @@ import type { Resource, Taxonomy } from "./types";
 export interface ResourceRepository {
   taxonomy(): Promise<Taxonomy>;
   recent(limit: number): Promise<Resource[]>;
+  /** Years that have resources, latest first, and the size of the whole library */
+  summary(): Promise<{ years: number[]; total: number }>;
   search(query: LibraryQuery): Promise<SearchResult>;
 }
 
@@ -15,6 +17,10 @@ const newestFirst = (a: Resource, b: Resource) => b.publishedAt.localeCompare(a.
 export const resourceRepository: ResourceRepository = {
   async taxonomy() {
     return taxonomy;
+  },
+  async summary() {
+    const years = [...new Set(mockResources.map((r) => r.year))].sort((a, b) => b - a);
+    return { years, total: mockResources.length };
   },
   async search(query) {
     return searchResources(mockResources, query);

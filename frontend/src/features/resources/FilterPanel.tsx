@@ -25,15 +25,15 @@ export function FilterPanel({ label, children }: { label: string; children: Reac
         id={id}
         data-filter-panel
         className={cn(
-          "gap-4 rounded-card border border-border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-4",
-          open ? "grid" : "hidden",
+          "flex-wrap gap-x-8 gap-y-4 rounded-card border border-border bg-surface p-4",
+          open ? "flex" : "hidden",
         )}
       >
         {children}
       </div>
       {/* Without JavaScript the button cannot work, so show the filters */}
       <noscript>
-        <style>{"[data-filter-panel]{display:grid}[data-filter-toggle]{display:none}"}</style>
+        <style>{"[data-filter-panel]{display:flex}[data-filter-toggle]{display:none}"}</style>
       </noscript>
     </div>
   );

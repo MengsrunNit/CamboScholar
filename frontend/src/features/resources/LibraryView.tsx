@@ -12,7 +12,7 @@ import { FilterPanel } from "./FilterPanel";
 import { libraryPath } from "./links";
 import { activeFilterCount, languageOptions, sortOptions, toSearchString, type LibraryQuery } from "./query";
 import { ResourceGrid } from "./ResourceGrid";
-import type { SearchResult } from "./search";
+import { groupByYear, type SearchResult } from "./search";
 import type { Taxonomy, Term } from "./types";
 
 type Props = {
@@ -21,9 +21,10 @@ type Props = {
   taxonomy: Taxonomy;
   query: LibraryQuery;
   result: SearchResult;
+  summary: { years: number[]; total: number };
 };
 
-export function LibraryView({ locale, t, taxonomy, query, result }: Props) {
+export function LibraryView({ locale, t, taxonomy, query, result, summary }: Props) {
   const path = libraryPath(locale);
   const text = t.library;
   const options = (terms: Term[]) => terms.map((term) => ({ value: term.slug, label: term.name[locale] }));
@@ -32,10 +33,12 @@ export function LibraryView({ locale, t, taxonomy, query, result }: Props) {
     return search ? `${path}?${search}` : path;
   };
   const filters = activeFilterCount(query);
-  const count =
-    result.total === 1
-      ? text.resultOne
-      : text.resultMany.replace("{count}", new Intl.NumberFormat(locale).format(result.total));
+  const number = new Intl.NumberFormat(locale);
+  const resources = (n: number) =>
+    n === 1 ? text.resultOne : text.resultMany.replace("{count}", number.format(n));
+  const count = text.showing
+    .replace("{shown}", number.format(result.total))
+    .replace("{total}", number.format(summary.total));
 
   return (
     // A GET form, so it works before JavaScript loads. The key resets the fields when the address changes
@@ -61,7 +64,16 @@ export function LibraryView({ locale, t, taxonomy, query, result }: Props) {
           defaultSelected={query.language}
         />
         <CheckboxGroup legend={t.home.levels} name="level" options={options(taxonomy.levels)} defaultSelected={query.level} />
-        <div className="col-span-full flex flex-wrap gap-2">
+        <Select
+          name="year"
+          label={text.year}
+          defaultValue={query.year ? String(query.year) : ""}
+          options={[
+            { value: "", label: text.allYears },
+            ...summary.years.map((year) => ({ value: String(year), label: String(year) })),
+          ]}
+        />
+        <div className="flex w-full flex-wrap gap-2">
           <Button type="submit">{text.apply}</Button>
           <Link href={path} className={buttonStyles("text")}>
             {text.clear}
@@ -97,7 +109,18 @@ export function LibraryView({ locale, t, taxonomy, query, result }: Props) {
         ) : (
           <>
             <h2 className="sr-only">{text.results}</h2>
-            <ResourceGrid resources={result.items} taxonomy={taxonomy} locale={locale} t={t.resource} />
+            {groupByYear(result.items).map(({ year, items }) => (
+              <section key={year} aria-labelledby={`year-${year}`} className="flex flex-col gap-3">
+                <div className="flex items-center gap-4">
+                  <h3 id={`year-${year}`} className="text-2xl font-semibold">
+                    {year}
+                  </h3>
+                  <span aria-hidden="true" className="h-px flex-1 bg-border" />
+                  <p className="text-text-muted">{resources(result.yearTotals[year])}</p>
+                </div>
+                <ResourceGrid resources={items} taxonomy={taxonomy} locale={locale} t={t.resource} headingLevel={4} />
+              </section>
+            ))}
             <Pagination current={result.page} total={result.totalPages} hrefFor={hrefFor} labels={t.pagination} />
           </>
         )}
