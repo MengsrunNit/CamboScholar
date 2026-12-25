@@ -66,6 +66,8 @@ npm run build
 
 Runs the integration tests against a disposable PostgreSQL. It does not touch your development database. Run `./scripts/verify-migrations.sh` as well after changing a migration.
 
+Lint with `ruff check backend` (install the version in `backend/requirement-dev.txt`). CI runs the lint, these tests and the migration checks on each pull request that changes the backend or `scripts/`.
+
 ## Configuration
 
 `SECRET_KEY` signs login tokens. The app and the migrations refuse to run unless it is at least 32 bytes and not a value published in this repository. Generate one per environment with `openssl rand -hex 32`. The value in `docker-compose.yml` is for local development only.
