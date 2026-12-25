@@ -170,13 +170,13 @@ Delivery is **feature-driven**: each slice ships backend and frontend together a
 | Slice | Outcome | Backend | Frontend | Points | Sprints |
 |---|---|---|---|---|---|
 | Done | One-command start, migrations | BE-1, BE-2 | | 6 | |
-| 0 | Authentication is safe and an admin exists | BE-3, BE-4, BE-5 | | 7 | 1 |
+| 0 (done) | Authentication is safe and an admin exists | BE-3, BE-4, BE-5 | | 7 | |
 | 1 | The product can be seen and an admin can sign in | | FE-1, FE-2 | 29 | about 4 |
 | 2 | Students browse real resources | BE-6, BE-7, BE-10, BE-15 | FE-13 | 29 | about 4 |
 | 3 | Students read and download PDFs | BE-8, BE-9, BE-11 | FE-14 | 23 | about 3 |
 | 4 | Safe to launch | BE-12, BE-13, BE-14 | FE-10, FE-11, FE-12 | 21 | 3 |
 
-**Estimate:** 109 points remain. At an assumed 7 points per 2-week sprint that is about 16 sprints, or 32 weeks. This is a planning guess until two or three sprints give a real velocity.
+**Estimate:** 94 points remain, after Slice 0, FE-1.1 and FE-1.2. At an assumed 7 points per 2-week sprint that is about 14 sprints, or 28 weeks. This is a planning guess until two or three sprints give a real velocity.
 
 **Admin screens:** sign-in and the dashboard layout are in FE-2, and sign-in needs BE-4. Content management screens (FE-3 to FE-6) stay deferred, and content is loaded with an import script (BE-15).
 
@@ -201,22 +201,30 @@ Delivery is **feature-driven**: each slice ships backend and frontend together a
 | BE-1 | Start the stack with one command | 3 |
 | BE-2 | Manage the schema with migrations | 3 |
 
-### Slice 0 (next)
+### Slice 0 (done)
 
-| ID | Story | Pts | Acceptance criteria |
+Verified on `main` at `9f817fb`: 27 integration tests, the migration checks and lint pass, and on a fresh stack an admin can be created and sign in while registration returns 403.
+
+| ID | Story | Pts | Acceptance criteria, all met |
 |---|---|---|---|
-| BE-3 | As a maintainer, authentication uses safe dependencies | 3 | New hashing and JWT libraries; no start without `SECRET_KEY`; integration tests against PostgreSQL for register, login and invalid token; root cause of the registration 500 confirmed and covered (see Known issues) |
-| BE-4 | As an operator, I create an admin | 2 | Command creates an admin; `require_admin` returns 403 to others; registration off by default |
-| BE-5 | As a team, every change is tested | 2 | CI runs tests and lint on each pull request |
+| BE-3 | Safer authentication dependencies | 3 | New hashing and JWT libraries; no start without `SECRET_KEY`; integration tests against PostgreSQL for register, login and invalid token; registration 500 explained and covered |
+| BE-4 | Admin creation | 2 | Command creates an admin; `require_admin` returns 403 to others; registration off by default |
+| BE-5 | Every change is tested | 2 | CI runs tests and lint on pull requests that change the code (path-filtered; documentation-only changes run none) |
 
-Slices 0 and 1 are worked alternately. FE-1 does not depend on the backend.
+The definition of done also asks for deployment to a test environment. None exists yet, so nothing has been deployed; BE-13 covers it.
 
-### Slice 1
+### Slice 1 (in progress)
 
-| ID | Story | Pts |
-|---|---|---|
-| FE-1 | Frontend foundation: design system, two languages, home, library on mock data ([plan](FRONTEND_PLAN.md)) | 19 |
-| FE-2 | Resource detail page, admin sign-in (needs BE-4), dashboard layout | 10 |
+| ID | Story | Pts | State |
+|---|---|---|---|
+| FE-1.1 | Scaffold, compose service, CI | 3 | Done |
+| FE-1.2 | Design tokens and components | 5 | Done |
+| FE-1.3 | Khmer and English localization and layout | 3 | In progress |
+| FE-1.4 | Homepage | 3 | To do |
+| FE-1.5 | Library on mock data | 5 | To do |
+| FE-2 | Resource detail page, admin sign-in, dashboard layout | 10 | To do, no longer blocked |
+
+See the [frontend plan](FRONTEND_PLAN.md) for FE-1 acceptance criteria.
 
 ### Known issues
 

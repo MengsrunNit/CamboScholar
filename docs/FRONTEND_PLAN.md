@@ -1,6 +1,6 @@
 # FE-1: Frontend Foundation
 
-**Status:** Approved. FE-1.1 (scaffold) is in review.
+**Status:** Approved. FE-1.1 and FE-1.2 are merged; see the [backlog](MVP_PLAN.md#9-sprint-backlog) for progress.
 
 **Goal:** a visitor on a phone can open CamboScholar, understand what it is, and search a library of sample resources in English or Khmer.
 
@@ -185,4 +185,4 @@ One developer means "in parallel" is alternating, not extra capacity. Suggested 
 | Identity | Plain text wordmark, no logo; palette as above |
 | Detail page | FE-2 |
 
-**Open:** who reviews the Khmer text, needed before launch.
+**Khmer review:** by the project owner, before launch.
