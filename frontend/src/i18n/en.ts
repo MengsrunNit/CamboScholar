@@ -4,6 +4,7 @@ export const en = {
   },
   header: {
     skipToContent: "Skip to content",
+    library: "Library",
     language: "Language",
   },
   footer: {
@@ -25,6 +26,25 @@ export const en = {
   resource: {
     sampleData: "Sample data: these resources are examples, not real materials.",
     languages: { km: "Khmer", en: "English", bilingual: "Khmer and English" },
+  },
+  library: {
+    title: "Library",
+    filters: "Filters",
+    language: "Language",
+    apply: "Apply filters",
+    clear: "Clear all",
+    sort: "Sort by",
+    sortApply: "Sort",
+    sortOptions: { newest: "Newest", title: "Title" },
+    resultOne: "1 result",
+    resultMany: "{count} results",
+    results: "Results",
+    emptyTitle: "No resources found",
+    emptyDescription: "Try another word or remove a filter.",
+    loading: "Loading resources",
+    errorTitle: "Something went wrong",
+    errorDescription: "We could not load the resources.",
+    retry: "Try again",
   },
   notFound: {
     title: "Page not found",

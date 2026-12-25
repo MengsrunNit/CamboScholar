@@ -149,6 +149,8 @@ Base path `/api/v1`.
 
 **Auth:** existing `/auth/login`, `/auth/me`, `/auth/me/password`.
 
+**Library filtering** (as built in the frontend; BE-10 must match): choices within one filter widen the result, different filters narrow it, and filtering by `km` or `en` also returns `bilingual` resources.
+
 **Conventions:** lists return `{items, page, size, total}`. Unpublished resources return 404 to the public. A failed publish returns 422 listing the missing fields. Duplicates and in-use deletes return 409.
 
 ## 7. Security requirements
@@ -221,7 +223,7 @@ The definition of done also asks for deployment to a test environment. None exis
 | FE-1.2 | Design tokens and components | 5 | Done |
 | FE-1.3 | Khmer and English localization and layout | 3 | Done |
 | FE-1.4 | Homepage | 3 | In review |
-| FE-1.5 | Library on mock data | 5 | To do |
+| FE-1.5 | Library on mock data | 5 | In review |
 | FE-2 | Resource detail page, admin sign-in, dashboard layout | 10 | To do, no longer blocked |
 
 See the [frontend plan](FRONTEND_PLAN.md) for FE-1 acceptance criteria.
