@@ -1,1 +1,53 @@
 @import "tailwindcss";
+
+/* Design tokens. See docs/FRONTEND_PLAN.md, section 2. */
+@theme inline {
+  --font-sans: var(--font-noto-sans), var(--font-noto-khmer), system-ui, sans-serif;
+}
+
+@theme {
+  --color-*: initial;
+  --color-primary: #1e3a6e;
+  --color-primary-hover: #162c55;
+  --color-primary-tint: #e8edf7;
+  --color-accent: #e0a526;
+  --color-background: #faf8f3;
+  --color-surface: #ffffff;
+  --color-text: #1f2430;
+  --color-text-muted: #5a6172;
+  --color-border: #e3dfd5;
+  --color-border-control: #7c8294;
+  --color-danger: #b3261e;
+
+  /* Sizes only: line height is inherited so that Khmer text gets more room */
+  --text-*: initial;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.5;
+  }
+
+  :lang(km) {
+    line-height: 1.75;
+    letter-spacing: normal;
+    font-style: normal;
+    text-transform: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
