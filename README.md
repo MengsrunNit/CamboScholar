@@ -14,11 +14,12 @@ docker compose up --build
 
 | What | Where |
 |---|---|
+| Web app | http://localhost:3000/ |
 | Health check | http://localhost:8000/ |
 | API docs | http://localhost:8000/docs |
 | PostgreSQL | `localhost:5433`, database `camboscholar`, user `postgres`, password `password` |
 
-Code changes under `backend/` reload automatically. Rebuild after changing `backend/requirement.txt`.
+Code changes under `backend/` and `frontend/src/` reload automatically. Rebuild after changing dependencies or configuration files.
 
 Stop with `docker compose down`. Add `-v` to also delete the database.
 
@@ -35,6 +36,25 @@ pip install -r requirement.txt
 cp .env.example .env
 alembic upgrade head
 uvicorn main:app --reload
+```
+
+## Frontend
+
+The web app is in `frontend/` (Next.js, TypeScript, Tailwind CSS). To work on it without Docker you need Node 24; see `frontend/.nvmrc`.
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Checks, which CI also runs on each pull request that changes the frontend:
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
 ```
 
 ## Database migrations
