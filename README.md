@@ -55,27 +55,52 @@ Without Docker, run the `alembic ...` part from `backend/`.
 
 Review every generated migration before committing it. Autogenerate reads a renamed column as a drop plus an add, which loses data.
 
-**Downgrades can delete data.** Downgrading `0001` drops the `users` table. Back up first.
+**Downgrades can delete data.** Downgrading `0001` drops the `users` table, so it is refused while the table has rows. To do it anyway, back up first, then run `alembic -x allow-data-loss=true downgrade base`.
 
 ### Existing database created before Alembic
 
-It already has a `users` table but no revision record, so `upgrade` stops with `relation "users" already exists` and changes nothing. Mark it as being at the first revision, once:
+It already has a `users` table but no revision record, so `upgrade` stops with `type "userrole" already exists` and changes nothing. Adopt it once. Stop the API first (`docker compose stop backend`).
+
+**1. Back up**
 
 ```bash
-# 1. Back up
 docker compose up -d --wait db
-docker compose exec -T db pg_dump -U postgres camboscholar > backup.sql
+docker compose exec -T db pg_dump -U postgres -Fc camboscholar > backup-$(date +%Y%m%d-%H%M%S).dump
+```
 
-# 2. Record the revision (changes no tables or rows)
-docker compose run --rm migrate alembic stamp 0001
+**2. Compare the schema with revision `0001`**
 
-# 3. Confirm the schema matches the models
-docker compose run --rm migrate alembic check
+This builds a scratch database from the migration and compares the two. No output from `diff` means they match.
 
-# 4. Start as usual
+```bash
+docker compose exec -T db createdb -U postgres schema_ref
+docker compose run --rm -e DATABASE_URL=postgresql+psycopg://postgres:password@db:5432/schema_ref migrate alembic upgrade 0001
+
+schema() { docker compose exec -T db pg_dump -U postgres --schema-only -T alembic_version "$1" | grep -vE '^\\(un)?restrict'; }
+diff <(schema camboscholar) <(schema schema_ref)
+
+docker compose exec -T db dropdb -U postgres schema_ref
+```
+
+If there are differences, stop and resolve them. Do not rely on `alembic check` for this: it does not compare primary keys, enum values, check constraints or server defaults.
+
+**3. Record the revision and start**
+
+```bash
+docker compose run --rm migrate alembic stamp 0001   # changes no tables or rows
 docker compose up
 ```
 
-If step 3 reports differences, run `alembic stamp base` to remove the record, then resolve the differences before trying again. Once later migrations exist, `check` reports the database is not up to date: run `alembic upgrade head` before checking.
+**Restore a backup** (replaces the whole database; use your file's name):
+
+```bash
+docker compose stop backend
+docker compose up -d --wait db
+docker compose exec -T db dropdb -U postgres camboscholar
+docker compose exec -T db createdb -U postgres camboscholar
+docker compose exec -T db pg_restore -U postgres -d camboscholar --exit-on-error < backup-YYYYmmdd-HHMMSS.dump
+```
+
+Then run `docker compose up`. A backup taken before adoption has no revision record, so repeat steps 2 and 3 first.
 
 This applies to PostgreSQL. Alembic does not move data from a MySQL database used with the old configuration; that needs a separate copy.
