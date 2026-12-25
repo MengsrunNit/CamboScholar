@@ -23,6 +23,21 @@ Code changes under `backend/` and `frontend/src/` reload automatically. Rebuild 
 
 Stop with `docker compose down`. Add `-v` to also delete the database.
 
+## Admin accounts
+
+Create an administrator from the command line. You are asked for the password (8 to 128 characters).
+
+```bash
+docker compose run --rm backend python -m app.cli create-admin \
+  --email you@example.com --username yourname --full-name "Your Name"
+```
+
+Without Docker, run the `python -m app.cli ...` part from `backend/`.
+
+The command creates a new account only; it does not change an existing one.
+
+Public registration is off, so `POST /api/v1/auth/register` returns 403. Set `REGISTRATION_ENABLED=true` to turn it on.
+
 ## Run the API without Docker
 
 Requires Python 3.12. The database still runs in Docker.

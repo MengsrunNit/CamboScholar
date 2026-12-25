@@ -2,6 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
 
+from app.core.config import settings
 from app.db.session import SessionLocal, engine
 from main import app
 
@@ -14,6 +15,12 @@ if not engine.url.database.endswith("_test"):
 def empty_database():
     with engine.begin() as connection:
         connection.execute(text("TRUNCATE users"))
+
+
+@pytest.fixture(autouse=True)
+def registration_enabled(monkeypatch):
+    # Off by default in the app. Tests of the sign-up flow need it on
+    monkeypatch.setattr(settings, "REGISTRATION_ENABLED", True)
 
 
 @pytest.fixture

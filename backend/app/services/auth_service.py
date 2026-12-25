@@ -2,7 +2,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 
-from app.models.user import User
+from app.models.user import User, UserRole
 from app.schemas.auth import RegisterRequest, LoginRequest, UpdateProfileRequest, ChangePasswordRequest
 from app.core.security import (
     hash_password,
@@ -24,7 +24,9 @@ def _commit_unique(db: Session) -> None:
         )
 
 
-def register_user(db: Session, data: RegisterRequest) -> User:
+def register_user(
+    db: Session, data: RegisterRequest, role: UserRole = UserRole.student
+) -> User:
     if db.query(User).filter(User.email == data.email).first():
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -40,6 +42,7 @@ def register_user(db: Session, data: RegisterRequest) -> User:
         username=data.username,
         full_name=data.full_name,
         hashed_password=hash_password(data.password),
+        role=role,
     )
     db.add(user)
     _commit_unique(db)

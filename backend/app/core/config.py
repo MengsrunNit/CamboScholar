@@ -8,6 +8,9 @@ class Settings(BaseSettings):
     APP_NAME: str = "CamboScholar API"
     DEBUG: bool = False
 
+    # Public sign-up. Students need no account, so it stays off unless enabled
+    REGISTRATION_ENABLED: bool = False
+
     # Database
     DATABASE_URL: str = "postgresql+psycopg://postgres:password@localhost:5433/camboscholar"
 
