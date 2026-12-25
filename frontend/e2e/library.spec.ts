@@ -128,10 +128,31 @@ test.describe("without JavaScript", () => {
   });
 });
 
-for (const path of ["/en", "/km", "/en/resources", "/km/resources?q=nothing"]) {
+test("a card opens the detail page, which leads back to the library", async ({ page }) => {
+  await page.goto("/en/resources?q=geometry");
+  await page.getByRole("link", { name: "Geometry Practice Book" }).click();
+
+  await expect(page).toHaveURL("/en/resources/sample-3");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Geometry Practice Book");
+  for (const label of ["Source", "Licence", "Attribution", "File"]) {
+    await expect(page.locator("dt", { hasText: label })).toBeVisible();
+  }
+
+  await page.getByRole("link", { name: "Back to the library" }).click();
+  await expect(page).toHaveURL("/en/resources");
+});
+
+test("an unknown resource is not found", async ({ page }) => {
+  const response = await page.goto("/en/resources/no-such-resource");
+
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+});
+
+for (const path of ["/en", "/km", "/en/resources", "/km/resources?q=nothing", "/en/resources/sample-1", "/km/resources/sample-2"]) {
   test(`${path} has no accessibility violations or sideways scroll`, async ({ page }) => {
     await page.goto(path);
-    if (path.includes("resources")) await openFilters(page);
+    if (/resources($|\?)/.test(path)) await openFilters(page);
 
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations).toEqual([]);

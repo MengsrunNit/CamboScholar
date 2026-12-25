@@ -1,6 +1,6 @@
 # FE-1: Frontend Foundation
 
-**Status:** Approved. FE-1.1 and FE-1.2 are merged; see the [backlog](MVP_PLAN.md#9-sprint-backlog) for progress.
+**Status:** Approved. FE-1.1 to FE-1.5 are merged; see the [backlog](MVP_PLAN.md#9-sprint-backlog) for progress.
 
 **Goal:** a visitor on a phone can open CamboScholar, understand what it is, and search a library of sample resources in English or Khmer.
 

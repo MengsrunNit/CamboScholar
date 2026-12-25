@@ -18,6 +18,10 @@ export type Resource = {
   category: string;
   subject: string;
   levels: string[];
+  /** Where the material came from */
+  source: string;
+  /** The credit its licence asks readers to see */
+  attribution: string;
   licence: string;
   fileSizeBytes: number;
   /** The year the material itself is from, not when it was added here */
