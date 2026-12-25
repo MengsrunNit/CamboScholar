@@ -76,6 +76,7 @@ export const mockResources: Resource[] = rows.map(
       levels: [level],
       licence: "Sample licence",
       fileSizeBytes: 600_000 + ((index * 7) % 23) * 250_000,
+      year: 2025 - ((index * 3) % 5),
       publishedAt: new Date(Date.UTC(2026, 0, 1 + ((index * 7) % rows.length) * 11)).toISOString().slice(0, 10),
     };
   },

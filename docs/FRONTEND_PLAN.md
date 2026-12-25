@@ -87,7 +87,9 @@ Phone                        Desktop
 └──────────────────────┘     └────────────┴─────────────────────────────┘
 ```
 
-On phones the filters open in a panel. The library also has a loading state, an error state and an empty state that offers "Clear filters".
+There is no route-level loading screen: it makes the server hide results until JavaScript runs. Add a pending state inside the page when the API arrives.
+
+Filters are hidden until the reader presses "Filters", on every screen size, and open above the results. This replaces the desktop sidebar in the sketch. The library also has a loading state, an error state and an empty state that offers "Clear filters".
 
 ## 4. Architecture
 

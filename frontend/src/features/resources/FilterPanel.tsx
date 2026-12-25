@@ -4,7 +4,7 @@ import { useId, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
-/** Always open on wide screens; a show and hide section on phones */
+/** Hidden until asked for, on every screen size */
 export function FilterPanel({ label, children }: { label: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -16,12 +16,19 @@ export function FilterPanel({ label, children }: { label: string; children: Reac
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(!open)}
-        className="lg:hidden"
+        className="self-start"
         data-filter-toggle
       >
         {label}
       </Button>
-      <div id={id} data-filter-panel className={cn("flex-col gap-4 lg:flex", open ? "flex" : "hidden")}>
+      <div
+        id={id}
+        data-filter-panel
+        className={cn(
+          "flex-wrap gap-x-8 gap-y-4 rounded-card border border-border bg-surface p-4",
+          open ? "flex" : "hidden",
+        )}
+      >
         {children}
       </div>
       {/* Without JavaScript the button cannot work, so show the filters */}

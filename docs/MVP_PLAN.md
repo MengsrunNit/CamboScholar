@@ -97,7 +97,7 @@ erDiagram
 | Table | Main columns |
 |---|---|
 | `users` | existing columns |
-| `resources` | id, slug (unique), title, description, author, language (`km`, `en`, `bilingual`), category_id, subject_id, source_id, license_id, source_url, attribution, status (`draft`, `published`, `unpublished`), download_count, created_by, published_by, published_at, created_at, updated_at |
+| `resources` | id, slug (unique), title, description, author, year (of the material, used to group the library), language (`km`, `en`, `bilingual`), category_id, subject_id, source_id, license_id, source_url, attribution, status (`draft`, `published`, `unpublished`), download_count, created_by, published_by, published_at, created_at, updated_at |
 | `resource_files` | id, resource_id (unique), storage_key, original_name, mime_type, size_bytes, sha256, created_at |
 | `categories`, `subjects` | id, slug, name_en, name_km |
 | `education_levels` | id, code, name_en, name_km, sort_order (seeded) |
@@ -149,7 +149,7 @@ Base path `/api/v1`.
 
 **Auth:** existing `/auth/login`, `/auth/me`, `/auth/me/password`.
 
-**Library filtering** (as built in the frontend; BE-10 must match): choices within one filter widen the result, different filters narrow it, and filtering by `km` or `en` also returns `bilingual` resources.
+**Library filtering** (as built in the frontend; BE-10 must match): choices within one filter widen the result, different filters narrow it, and filtering by `km` or `en` also returns `bilingual` resources. Results are grouped by the material's year, latest first; `year` is a filter, and `sort` orders within a year.
 
 **Conventions:** lists return `{items, page, size, total}`. Unpublished resources return 404 to the public. A failed publish returns 422 listing the missing fields. Duplicates and in-use deletes return 409.
 

@@ -1,13 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const cards = (page: Page) => page.locator("main h3");
+// Cards are h4 under a year in the library
+const cards = (page: Page) => page.locator("main h4");
 
-/** Opens the filter section on phones. On desktop the button is hidden and there is nothing to do */
+/** Opens the filter section, which starts closed */
 async function openFilters(page: Page) {
   const toggle = page.locator("[data-filter-toggle]");
   await toggle.waitFor({ state: "attached" });
-  if ((page.viewportSize()?.width ?? 0) >= 1024) return;
 
   // A click before the page is interactive does nothing, so repeat until it opens
   await expect(async () => {
@@ -41,6 +41,18 @@ for (const [shortcut, key, value] of [
   });
 }
 
+test("filters stay out of the way until asked for", async ({ page }) => {
+  await page.goto("/en/resources");
+  const science = page.getByRole("checkbox", { name: "Science" });
+  await expect(science).toBeHidden();
+
+  await openFilters(page);
+  await expect(science).toBeVisible();
+
+  await page.locator("[data-filter-toggle]").click();
+  await expect(science).toBeHidden();
+});
+
 test("combined filters stay through reload and back", async ({ page }) => {
   await page.goto("/en/resources");
   await openFilters(page);
@@ -50,19 +62,32 @@ test("combined filters stay through reload and back", async ({ page }) => {
   await page.getByRole("button", { name: "Apply filters" }).click();
 
   await expect(page).toHaveURL(/subject=science.*subject=ict.*level=primary|level=primary.*subject=science/);
-  await expect(page.getByRole("status")).toHaveText("2 results");
+  await expect(page.getByRole("status")).toHaveText("Showing 2 of 30 resources");
 
   await page.reload();
-  await expect(page.getByRole("status")).toHaveText("2 results");
+  await expect(page.getByRole("status")).toHaveText("Showing 2 of 30 resources");
 
   await openFilters(page);
   await page.getByRole("link", { name: "Clear all" }).click();
-  await expect(page.getByRole("status")).toHaveText("30 results");
+  await expect(page.getByRole("status")).toHaveText("Showing 30 of 30 resources");
 
   await page.goBack();
-  await expect(page.getByRole("status")).toHaveText("2 results");
+  await expect(page.getByRole("status")).toHaveText("Showing 2 of 30 resources");
   await openFilters(page);
   await expect(page.getByRole("checkbox", { name: "Science" })).toBeChecked();
+});
+
+test("results are separated by year, and one year can be chosen", async ({ page }) => {
+  await page.goto("/en/resources");
+  const years = page.locator("main h3");
+  await expect(years.first()).toHaveText("2025");
+
+  await openFilters(page);
+  await page.getByRole("combobox", { name: "Year" }).selectOption("2023");
+  await page.getByRole("button", { name: "Apply filters" }).click();
+
+  await expect(page).toHaveURL(/year=2023/);
+  await expect(years).toHaveText(["2023"]);
 });
 
 test("pagination keeps the sort order", async ({ page }) => {
