@@ -219,8 +219,8 @@ The definition of done also asks for deployment to a test environment. None exis
 |---|---|---|---|
 | FE-1.1 | Scaffold, compose service, CI | 3 | Done |
 | FE-1.2 | Design tokens and components | 5 | Done |
-| FE-1.3 | Khmer and English localization and layout | 3 | In progress |
-| FE-1.4 | Homepage | 3 | To do |
+| FE-1.3 | Khmer and English localization and layout | 3 | Done |
+| FE-1.4 | Homepage | 3 | In review |
 | FE-1.5 | Library on mock data | 5 | To do |
 | FE-2 | Resource detail page, admin sign-in, dashboard layout | 10 | To do, no longer blocked |
 
@@ -250,7 +250,7 @@ See the [frontend plan](FRONTEND_PLAN.md) for FE-1 acceptance criteria.
 | 4 | BE-13 | Deployment and monitoring | 5 |
 | 4 | BE-14 | Backup and restore | 3 |
 | 4 | FE-10 | Accessibility and mobile fixes | 5 |
-| 4 | FE-11 | Khmer translation review | 2 |
+| 4 | FE-11 | Khmer translation review by the project owner: all interface text, subject, category and level names. Required before launch, not yet done | 2 |
 | 4 | FE-12 | Takedown and about pages | 3 |
 
 ### Definition of done

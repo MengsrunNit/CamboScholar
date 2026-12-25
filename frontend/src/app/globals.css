@@ -19,6 +19,14 @@
   --color-border-control: #7c8294;
   --color-danger: #b3261e;
 
+  /* Generated covers. White text on each is at least 7:1 */
+  --color-subject-mathematics: #1e3a6e;
+  --color-subject-science: #1f5e4a;
+  --color-subject-khmer: #7a2e3a;
+  --color-subject-english: #5b3a7a;
+  --color-subject-social: #7a4a12;
+  --color-subject-ict: #155e6e;
+
   /* Sizes only: line height is inherited so that Khmer text gets more room */
   --text-*: initial;
   --text-sm: 0.875rem;

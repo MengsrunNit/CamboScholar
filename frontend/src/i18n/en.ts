@@ -12,7 +12,19 @@ export const en = {
   },
   home: {
     title: "Free learning for every student",
-    comingSoon: "The library is coming soon.",
+    intro: "Free to read. No account needed.",
+    searchLabel: "Search resources",
+    searchPlaceholder: "Search books, notes and exercises",
+    searchButton: "Search",
+    subjects: "Subjects",
+    categories: "Types of material",
+    levels: "Education levels",
+    recent: "Recently added",
+    browseAll: "Browse all resources",
+  },
+  resource: {
+    sampleData: "Sample data: these resources are examples, not real materials.",
+    languages: { km: "Khmer", en: "English", bilingual: "Khmer and English" },
   },
   notFound: {
     title: "Page not found",
