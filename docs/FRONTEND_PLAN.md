@@ -23,7 +23,7 @@ In FE-1, resource cards show information but do not link anywhere. FE-2 adds the
 
 **Idea: a calm, open library.** The material stands out; the interface stays quiet. Free and open to everyone, with no sign-up prompts.
 
-- **Name:** "CamboScholar" as a text wordmark in semibold indigo, with a simple open-book mark in gold. A placeholder until a real logo exists.
+- **Name:** "CamboScholar" as a text wordmark in semibold indigo. No logo.
 - **Voice:** plain and direct. "Free to read. No account needed."
 - **Imagery:** no large photos. Each resource gets a generated cover: a subject colour, the title and the language.
 
@@ -34,7 +34,7 @@ In FE-1, resource cards show information but do not link anywhere. FE-2 adds the
 | `primary` | `#1E3A6E` | Buttons, links, header | 10.5:1 on background |
 | `primary-hover` | `#162C55` | Hover and pressed | 13.8:1 with white |
 | `primary-tint` | `#E8EDF7` | Selected filters, badges | 9.5:1 with primary text |
-| `accent` | `#E0A526` | Logo mark, small highlights | Decoration or fill with dark text only; 2.1:1 on background, so never text or meaningful lines |
+| `accent` | `#E0A526` | Small highlights | Decoration or fill with dark text only; 2.1:1 on background, so never text or meaningful lines |
 | `background` | `#FAF8F3` | Page | |
 | `surface` | `#FFFFFF` | Cards, inputs | |
 | `text` | `#1F2430` | Body | 14.6:1 |
@@ -58,7 +58,7 @@ Mobile first from 360 px. Breakpoints: 640 and 1024 px.
 ```
 Phone                        Desktop
 ┌──────────────────────┐     ┌──────────────────────────────────────────┐
-│ ▤ CamboScholar  EN ☰ │     │ ▤ CamboScholar   Library        EN | ខ្មែរ │
+│ CamboScholar    EN ☰ │     │ CamboScholar     Library        EN | ខ្មែរ │
 ├──────────────────────┤     ├──────────────────────────────────────────┤
 │ Free learning        │     │      Free learning for every student     │
 │ for every student    │     │     [ Search books, notes…    ][Search]  │
@@ -180,6 +180,6 @@ One developer means "in parallel" is alternating, not extra capacity. Suggested 
 ## 7. Decisions for approval
 
 1. **Language:** this plan builds Khmer and English now, replacing the earlier "English only for now". Confirm?
-2. **Identity:** are the palette, wordmark and tone right? Is there an existing logo or colour?
+2. **Identity:** text wordmark, no logo (decided). Are the palette and tone right?
 3. **Khmer text:** who reviews it?
 4. **Detail page:** is FE-2 right for it, or should FE-1 include it (3 more points)?
