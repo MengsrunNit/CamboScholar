@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.db.session import SessionLocal
 from app.core.security import decode_access_token
-from app.models.user import User
+from app.models.user import User, UserRole
 
 bearer_scheme = HTTPBearer()
 
@@ -44,3 +44,13 @@ def get_current_user(
             detail="Account is deactivated",
         )
     return user
+
+
+def require_admin(current_user: User = Depends(get_current_user)) -> User:
+    """Use on every admin router: APIRouter(dependencies=[Depends(require_admin)])."""
+    if current_user.role != UserRole.admin:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Administrator access required",
+        )
+    return current_user
