@@ -10,7 +10,13 @@ const variants = {
   text: "text-primary underline-offset-4 enabled:hover:underline",
 };
 
-type ButtonProps = ComponentProps<"button"> & { variant?: keyof typeof variants };
+type Variant = keyof typeof variants;
+
+/** For links that should look like buttons */
+export const buttonStyles = (variant: Variant, className?: string) =>
+  cn(base, variants[variant], variant === "text" ? "hover:underline" : "hover:bg-primary-tint", className);
+
+type ButtonProps = ComponentProps<"button"> & { variant?: Variant };
 
 export function Button({ variant = "primary", type = "button", className, ...props }: ButtonProps) {
   return <button type={type} className={cn(base, variants[variant], className)} {...props} />;

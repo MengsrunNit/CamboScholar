@@ -7,6 +7,7 @@ export const km: Dictionary = {
   },
   header: {
     skipToContent: "រំលងទៅខ្លឹមសារ",
+    library: "បណ្ណាល័យ",
     language: "ភាសា",
   },
   footer: {
@@ -28,6 +29,25 @@ export const km: Dictionary = {
   resource: {
     sampleData: "ទិន្នន័យគំរូ៖ ឯកសារទាំងនេះគ្រាន់តែជាឧទាហរណ៍ មិនមែនជាឯកសារពិតទេ។",
     languages: { km: "ខ្មែរ", en: "អង់គ្លេស", bilingual: "ខ្មែរ និងអង់គ្លេស" },
+  },
+  library: {
+    title: "បណ្ណាល័យ",
+    filters: "តម្រង",
+    language: "ភាសា",
+    apply: "អនុវត្តតម្រង",
+    clear: "សម្អាតទាំងអស់",
+    sort: "តម្រៀបតាម",
+    sortApply: "តម្រៀប",
+    sortOptions: { newest: "ថ្មីបំផុត", title: "ចំណងជើង" },
+    resultOne: "លទ្ធផល 1",
+    resultMany: "លទ្ធផល {count}",
+    results: "លទ្ធផល",
+    emptyTitle: "រកមិនឃើញឯកសារ",
+    emptyDescription: "សូមសាកល្បងពាក្យផ្សេង ឬដកតម្រងចេញ។",
+    loading: "កំពុងផ្ទុកឯកសារ",
+    errorTitle: "មានបញ្ហាកើតឡើង",
+    errorDescription: "យើងមិនអាចផ្ទុកឯកសារបានទេ។",
+    retry: "ព្យាយាមម្តងទៀត",
   },
   notFound: {
     title: "រកមិនឃើញទំព័រ",

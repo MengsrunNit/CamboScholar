@@ -1,0 +1,115 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const cards = (page: Page) => page.locator("main h3");
+
+/** Opens the filter section on phones. On desktop the button is hidden and there is nothing to do */
+async function openFilters(page: Page) {
+  const toggle = page.locator("[data-filter-toggle]");
+  await toggle.waitFor({ state: "attached" });
+  if ((page.viewportSize()?.width ?? 0) >= 1024) return;
+
+  // A click before the page is interactive does nothing, so repeat until it opens
+  await expect(async () => {
+    if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true", { timeout: 500 });
+  }).toPass();
+}
+
+test("homepage search opens the library with the words", async ({ page }) => {
+  await page.goto("/en");
+  await page.getByRole("searchbox").fill("geometry");
+  await page.getByRole("button", { name: "Search" }).click();
+
+  await expect(page).toHaveURL(/\/en\/resources\?q=geometry/);
+  await expect(cards(page)).toHaveText(["Geometry Practice Book"]);
+  await expect(page.getByRole("searchbox")).toHaveValue("geometry");
+});
+
+for (const [shortcut, key, value] of [
+  ["Science", "subject", "science"],
+  ["Lesson notes", "category", "notes"],
+  ["Primary", "level", "primary"],
+]) {
+  test(`homepage ${key} shortcut applies the filter`, async ({ page }) => {
+    await page.goto("/en");
+    await page.getByRole("link", { name: shortcut, exact: true }).click();
+
+    await expect(page).toHaveURL(`/en/resources?${key}=${value}`);
+    await openFilters(page);
+    await expect(page.getByRole("checkbox", { name: shortcut, exact: true })).toBeChecked();
+  });
+}
+
+test("combined filters stay through reload and back", async ({ page }) => {
+  await page.goto("/en/resources");
+  await openFilters(page);
+  await page.getByRole("checkbox", { name: "Science" }).check();
+  await page.getByRole("checkbox", { name: "Computer skills" }).check();
+  await page.getByRole("checkbox", { name: "Primary" }).check();
+  await page.getByRole("button", { name: "Apply filters" }).click();
+
+  await expect(page).toHaveURL(/subject=science.*subject=ict.*level=primary|level=primary.*subject=science/);
+  await expect(page.getByRole("status")).toHaveText("2 results");
+
+  await page.reload();
+  await expect(page.getByRole("status")).toHaveText("2 results");
+
+  await openFilters(page);
+  await page.getByRole("link", { name: "Clear all" }).click();
+  await expect(page.getByRole("status")).toHaveText("30 results");
+
+  await page.goBack();
+  await expect(page.getByRole("status")).toHaveText("2 results");
+  await openFilters(page);
+  await expect(page.getByRole("checkbox", { name: "Science" })).toBeChecked();
+});
+
+test("pagination keeps the sort order", async ({ page }) => {
+  await page.goto("/en/resources?sort=title");
+  await expect(cards(page)).toHaveCount(12);
+
+  await page.getByRole("link", { name: "Next page" }).click();
+  await expect(page).toHaveURL("/en/resources?sort=title&page=2");
+  await expect(cards(page)).toHaveCount(12);
+});
+
+test("an empty result offers a way out", async ({ page }) => {
+  await page.goto("/en/resources?q=nothinglikethis");
+  await expect(page.getByRole("heading", { name: "No resources found" })).toBeVisible();
+
+  await page.locator("main").getByRole("link", { name: "Clear all" }).last().click();
+  await expect(cards(page)).toHaveCount(12);
+});
+
+test("switching language keeps the search and filters", async ({ page }) => {
+  await page.goto("/en/resources?subject=science");
+  await page.getByRole("link", { name: "ខ្មែរ" }).click();
+
+  await expect(page).toHaveURL("/km/resources?subject=science");
+  await expect(page.locator("html")).toHaveAttribute("lang", "km");
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("search and filters still work", async ({ page }) => {
+    await page.goto("/en");
+    await page.getByRole("searchbox").fill("geometry");
+    await page.getByRole("button", { name: "Search" }).click();
+    await expect(cards(page)).toHaveText(["Geometry Practice Book"]);
+
+    await expect(page.getByRole("checkbox", { name: "Science" })).toBeVisible();
+  });
+});
+
+for (const path of ["/en", "/km", "/en/resources", "/km/resources?q=nothing"]) {
+  test(`${path} has no accessibility violations or sideways scroll`, async ({ page }) => {
+    await page.goto(path);
+    if (path.includes("resources")) await openFilters(page);
+
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  });
+}
