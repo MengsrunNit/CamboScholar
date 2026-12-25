@@ -13,6 +13,7 @@ import { SearchInput } from "@/components/ui/SearchInput";
 import { Select } from "@/components/ui/Select";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { TextInput } from "@/components/ui/TextInput";
+import { getLocaleContext } from "@/i18n/server";
 
 export const metadata: Metadata = { title: "Styleguide", robots: { index: false } };
 
@@ -42,8 +43,10 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 /** Development only: every UI component and its states in one place */
-export default function StyleguidePage() {
+export default async function StyleguidePage({ params }: { params: Promise<{ locale: string }> }) {
   if (process.env.NODE_ENV === "production") notFound();
+  const { locale, t } = await getLocaleContext(params);
+  const self = `/${locale}/styleguide`;
 
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-8">
@@ -99,8 +102,8 @@ export default function StyleguidePage() {
 
       <Section title="Chips and badges">
         <div className="flex flex-wrap gap-2">
-          <Chip href="/styleguide" selected>Mathematics</Chip>
-          <Chip href="/styleguide">Science</Chip>
+          <Chip href={self} selected>Mathematics</Chip>
+          <Chip href={self}>Science</Chip>
         </div>
         <div className="flex flex-wrap gap-2">
           <Badge>English</Badge>
@@ -119,8 +122,8 @@ export default function StyleguidePage() {
         <Pagination
           current={5}
           total={9}
-          hrefFor={(page) => `/styleguide?page=${page}`}
-          labels={{ navigation: "Pages", previous: "Previous page", next: "Next page" }}
+          hrefFor={(page) => `${self}?page=${page}`}
+          labels={t.pagination}
         />
       </Section>
 
