@@ -165,29 +165,24 @@ Base path `/api/v1`.
 
 ## 8. Development roadmap
 
-| Sprint | Goal | BE | FE |
-|---|---|---|---|
-| 1 | The app starts with one command and an admin can sign in | 13 | 8 |
-| 2 | Admins can manage catalogue metadata | 13 | 13 |
-| 3 | Admins can upload and publish a licensed PDF | 13 | 13 |
-| 4 | Students can find, read and download on a phone | 13 | 13 |
-| 5 | The library is safe to launch | 11 | 13 |
+Delivery is **feature-driven**: each slice ships backend and frontend together and ends with something that can be shown. The one exception is Slice 1, which builds the interface on sample data to settle the design early. See the [frontend plan](FRONTEND_PLAN.md).
 
-The sprint numbers above are delivery slices, sized for about 13 points per track. One part-time developer will not finish one slice in 2 weeks. The total is 123 points (63 backend, 60 frontend):
+| Slice | Outcome | Backend | Frontend | Points | Sprints |
+|---|---|---|---|---|---|
+| Done | One-command start, migrations | BE-1, BE-2 | | 6 | |
+| 0 | Authentication is safe and an admin exists | BE-3, BE-4, BE-5 | | 7 | 1 |
+| 1 | The product can be seen and an admin can sign in | | FND-1 to FND-8 | 29 | about 4 |
+| 2 | Students browse real resources | BE-6, BE-7, BE-10, BE-15 | FE-13 | 29 | about 4 |
+| 3 | Students read and download PDFs | BE-8, BE-9, BE-11 | FE-14 | 23 | about 3 |
+| 4 | Safe to launch | BE-12, BE-13, BE-14 | FE-10, FE-11, FE-12 | 21 | 3 |
 
-| Capacity per 2-week sprint | Estimated duration |
-|---|---|
-| One developer, about 7 points | About 36 weeks |
+**Estimate:** 109 points remain. At an assumed 7 points per 2-week sprint that is about 16 sprints, or 32 weeks. This is a planning guess until two or three sprints give a real velocity.
 
-These are planning guesses until two or three sprints give a real velocity.
-
-**Scope cut (accepted):** the admin screens (FE-2 to FE-5 and the publish flow in FE-6) are deferred until someone other than the developer needs to manage content. Content is loaded with an import script, estimated roughly at 5 points. This brings the estimate to about 30 weeks. The frontend starts after the public read API works.
-
-**Sprint 1:** BE-1 and BE-2 (6 points). Goal: the app starts with one command on a clean machine. BE-3 follows and must be done before any deployment.
+**Admin screens:** sign-in (FND-7) and the dashboard layout (FND-8) are in Slice 1. Content management screens (FE-3 to FE-6) stay deferred, and content is loaded with an import script (BE-15).
 
 **Working rhythm:** 2-week sprints, one short self-review and planning session, no standups. Keep one story in progress at a time. Pull only what fits the hours available.
 
-### Content standard (founder, starts in Sprint 1)
+### Content standard (founder, starts now)
 
 - Record the source, license and proof of permission for every file before upload.
 - Do not publish anything whose redistribution right is unclear.
@@ -199,17 +194,22 @@ These are planning guesses until two or three sprints give a real velocity.
 
 ## 9. Sprint backlog
 
-### Sprint 1 (ready for planning)
+### Done
+
+| ID | Story | Pts |
+|---|---|---|
+| BE-1 | Start the stack with one command | 3 |
+| BE-2 | Manage the schema with migrations | 3 |
+
+### Slice 0 (next)
 
 | ID | Story | Pts | Acceptance criteria |
 |---|---|---|---|
-| BE-1 | As a developer, I start the stack with one command | 3 | `docker compose up` on a clean clone serves a health check; README explains setup |
-| BE-2 | As a developer, I manage the schema with migrations | 3 | Alembic baseline builds PostgreSQL from empty; `create_all` removed |
 | BE-3 | As a maintainer, authentication uses safe dependencies | 3 | New hashing and JWT libraries; no start without `SECRET_KEY`; integration tests against PostgreSQL for register, login and invalid token; root cause of the registration 500 confirmed and covered (see Known issues) |
 | BE-4 | As an operator, I create an admin | 2 | Command creates an admin; `require_admin` returns 403 to others; registration off by default |
 | BE-5 | As a team, every change is tested | 2 | CI runs tests and lint on each pull request |
-| FE-1 | As a developer, I have a web app skeleton | 3 | Runs in compose; Khmer and English text render correctly |
-| FE-2 | As an admin, I sign in | 5 | Sign in and out; admin pages blocked when signed out |
+
+Slice 1 stories and their acceptance criteria are in the [frontend plan](FRONTEND_PLAN.md).
 
 ### Known issues
 
@@ -217,19 +217,25 @@ These are planning guesses until two or three sprints give a real velocity.
 |---|---|---|
 | `POST /auth/register` returned HTTP 500 on a fresh install. The log showed `passlib` failing to read the `bcrypt` version under an unpinned newer `bcrypt` | Worked around by pinning `bcrypt==4.0.1` | Confirm the root cause, replace `passlib`, add an integration test that registers and logs in, verify existing password hashes still work, remove the pin if no longer needed |
 
-### Later sprints (refine before planning)
+### Slices 2 to 4 (refine before planning)
 
-| Sprint | Backend | Pts | Frontend | Pts |
-|---|---|---|---|---|
-| 2 | BE-6 lookup data CRUD | 5 | FE-3 lookup data screens | 5 |
-| 2 | BE-7 resource drafts and metadata | 8 | FE-4 resource list and form | 8 |
-| 3 | BE-8 storage and upload | 8 | FE-5 upload screen | 5 |
-| 3 | BE-9 publish and unpublish rules | 5 | FE-6 publish flow; FE-7 public layout | 8 |
-| 4 | BE-10 public list, search, filters | 8 | FE-8 browse and search | 8 |
-| 4 | BE-11 details, read, download | 5 | FE-9 detail page and reader | 5 |
-| 5 | BE-12 rate limits and security tests | 3 | FE-10 accessibility and mobile fixes | 5 |
-| 5 | BE-13 deployment and monitoring | 5 | FE-11 both interface languages | 5 |
-| 5 | BE-14 backup and restore | 3 | FE-12 takedown and about pages | 3 |
+| Slice | ID | Story | Pts |
+|---|---|---|---|
+| 2 | BE-6 | Lookup data | 5 |
+| 2 | BE-7 | Resource drafts and metadata | 8 |
+| 2 | BE-15 | Import script | 5 |
+| 2 | BE-10 | Public list, search, filters | 8 |
+| 2 | FE-13 | Connect library to the API | 3 |
+| 3 | BE-8 | Storage and upload | 8 |
+| 3 | BE-9 | Publish and unpublish rules | 5 |
+| 3 | BE-11 | Details, read, download | 5 |
+| 3 | FE-14 | Reader and download | 5 |
+| 4 | BE-12 | Rate limits and security tests | 3 |
+| 4 | BE-13 | Deployment and monitoring | 5 |
+| 4 | BE-14 | Backup and restore | 3 |
+| 4 | FE-10 | Accessibility and mobile fixes | 5 |
+| 4 | FE-11 | Khmer translation review | 2 |
+| 4 | FE-12 | Takedown and about pages | 3 |
 
 ### Definition of done
 
@@ -239,8 +245,8 @@ Reviewed, tests passing in CI, migration included, API docs accurate, checked on
 
 | Risk | Mitigation |
 |---|---|
-| Too little licensed content | Owner (D6) starts permission requests in Sprint 1 |
-| Poor Khmer search | Test with real titles in Sprint 4, earlier if samples exist |
+| Too little licensed content | Owner (D6) starts permission requests now |
+| Poor Khmer search | Test with real titles in Slice 2, earlier if samples exist |
 | Large files on slow networks | Show file size, compress PDFs before upload, load pages progressively |
 | Only one developer | Confirm hours (D5) before committing dates; cut scope rather than quality |
 | One person holds all content knowledge | Keep permissions and the content standard written down and shared |
