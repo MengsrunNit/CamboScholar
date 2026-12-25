@@ -1,6 +1,6 @@
 # FE-1: Frontend Foundation
 
-**Status:** Proposal awaiting approval. No frontend code exists.
+**Status:** Approved. FE-1.1 (scaffold) is in review.
 
 **Goal:** a visitor on a phone can open CamboScholar, understand what it is, and search a library of sample resources in English or Khmer.
 
@@ -177,9 +177,12 @@ One developer means "in parallel" is alternating, not extra capacity. Suggested 
 5. BE-5 (CI for the backend)
 6. FE-2: detail page, admin sign-in, dashboard layout
 
-## 7. Decisions for approval
+## 7. Decisions
 
-1. **Language:** this plan builds Khmer and English now, replacing the earlier "English only for now". Confirm?
-2. **Identity:** text wordmark, no logo (decided). Are the palette and tone right?
-3. **Khmer text:** who reviews it?
-4. **Detail page:** is FE-2 right for it, or should FE-1 include it (3 more points)?
+| Topic | Decision |
+|---|---|
+| Language | Khmer and English from FE-1 |
+| Identity | Plain text wordmark, no logo; palette as above |
+| Detail page | FE-2 |
+
+**Open:** who reviews the Khmer text, needed before launch.
