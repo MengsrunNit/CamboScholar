@@ -222,9 +222,12 @@ The definition of done also asks for deployment to a test environment. None exis
 | FE-1.1 | Scaffold, compose service, CI | 3 | Done |
 | FE-1.2 | Design tokens and components | 5 | Done |
 | FE-1.3 | Khmer and English localization and layout | 3 | Done |
-| FE-1.4 | Homepage | 3 | In review |
-| FE-1.5 | Library on mock data | 5 | In review |
-| FE-2 | Resource detail page, admin sign-in, dashboard layout | 10 | To do, no longer blocked |
+| FE-1.4 | Homepage | 3 | Done |
+| FE-1.5 | Library on mock data | 5 | Done |
+| FE-2.1 | Resource detail page | 5 | In review |
+| FE-2.2 | Admin sign-in and dashboard layout | 5 | In review |
+
+**Still to check by hand before closing FE-1:** a keyboard pass, and Khmer on a real phone. Automated accessibility checks pass, and JavaScript per page was 143 to 148 KB compressed (target under 170 KB), measured before FE-2.
 
 See the [frontend plan](FRONTEND_PLAN.md) for FE-1 acceptance criteria.
 
@@ -232,6 +235,8 @@ See the [frontend plan](FRONTEND_PLAN.md) for FE-1 acceptance criteria.
 
 | Issue | State |
 |---|---|
+| Login has no rate limit (section 7) | **Open.** Needed before the first deployment. Admin sign-ins reach the API from the web server's address, so limiting by client address needs the web server to pass it on |
+| Signing out removes the cookie but cannot revoke the token, which stays valid for up to 30 minutes | **Accepted for the MVP** |
 | `POST /auth/register` returned HTTP 500 on a fresh install | **Resolved in BE-3.** `bcrypt` 5 rejects passwords over 72 bytes, and `passlib` 1.7.4 hashes such a password as a self-test on first use. `passlib` was replaced, and integration tests cover registration and login |
 | `pip-audit` reports vulnerabilities in the pinned `starlette` (through FastAPI), `python-multipart` and `python-dotenv` | **Open.** Upgrade before the first deployment |
 

@@ -36,6 +36,8 @@ Without Docker, run the `python -m app.cli ...` part from `backend/`.
 
 The command creates a new account only; it does not change an existing one.
 
+Sign in at http://localhost:3000/en/admin. The session lasts 30 minutes. Outside Docker Compose, set `API_URL` for the web server (default `http://localhost:8000`).
+
 Public registration is off, so `POST /api/v1/auth/register` returns 403. Set `REGISTRATION_ENABLED=true` to turn it on.
 
 ## Run the API without Docker

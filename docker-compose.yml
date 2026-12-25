@@ -54,6 +54,9 @@ services:
     volumes:
       # Only the source is mounted, so node_modules stays the one built into the image
       - ./frontend/src:/app/src
+    environment:
+      # The web server calls the API inside the compose network
+      API_URL: http://backend:8000
     ports:
       - "127.0.0.1:3000:3000"
     healthcheck:
