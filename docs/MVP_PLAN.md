@@ -215,30 +215,50 @@ Verified on `main` at `9f817fb`: 27 integration tests, the migration checks and 
 
 The definition of done also asks for deployment to a test environment. None exists yet, so nothing has been deployed; BE-13 covers it.
 
-### Slice 1 (in progress)
+### Slice 1 (delivered, not closed)
 
 | ID | Story | Pts | State |
 |---|---|---|---|
-| FE-1.1 | Scaffold, compose service, CI | 3 | Done |
-| FE-1.2 | Design tokens and components | 5 | Done |
-| FE-1.3 | Khmer and English localization and layout | 3 | Done |
-| FE-1.4 | Homepage | 3 | Done |
-| FE-1.5 | Library on mock data | 5 | Done |
-| FE-2.1 | Resource detail page | 5 | In review |
-| FE-2.2 | Admin sign-in and dashboard layout | 5 | In review |
+| FE-1.1 | Scaffold, compose service, CI | 3 | Merged |
+| FE-1.2 | Design tokens and components | 5 | Merged |
+| FE-1.3 | Khmer and English localization and layout | 3 | Merged |
+| FE-1.4 | Homepage | 3 | Merged |
+| FE-1.5 | Library on mock data | 5 | Merged |
+| FE-2.1 | Resource detail page | 5 | Merged |
+| FE-2.2 | Admin sign-in and dashboard layout | 5 | Merged |
 
-**Still to check by hand before closing FE-1:** a keyboard pass, and Khmer on a real phone. Automated accessibility checks pass, and JavaScript per page was 143 to 148 KB compressed (target under 170 KB), measured before FE-2.
+**Closure review, on `main` at `a5f8fdd`:**
 
-See the [frontend plan](FRONTEND_PLAN.md) for FE-1 acceptance criteria.
+| Check | Result |
+|---|---|
+| Pull requests | #13 to #17 merged; no unpushed work |
+| Frontend | Lint, type check, build, 46 unit tests and 52 browser tests pass (Node 26 locally; CI uses Node 24) |
+| Backend | Lint, 27 integration tests and the migration checks pass |
+| JavaScript per page | 144 to 150 KB compressed on home, library, detail and sign-in (target under 170 KB). Dashboard not measured |
+| Dependencies | `npm audit`: none. `pip-audit`: see known issues |
+
+**Not met, so the slice stays open:**
+
+| Item | State |
+|---|---|
+| Manual keyboard pass | Not confirmed |
+| Khmer checked on a real phone | Not confirmed |
+| Reviewed (definition of done) | No review is recorded on the pull requests |
+| Deployed to a test environment (definition of done) | No environment exists (BE-13) |
+
+**Time.** All Slice 1 commits are dated 2026-12-25. From the FE-1 proposal (11:45) to the last merge (17:58, UTC+7) is 6 h 13 min of elapsed time. It includes Slice 0 work and breaks, and the work was AI-assisted. Hands-on hours were not recorded, so this is not a velocity.
+
+See the [frontend plan](FRONTEND_PLAN.md) for FE-1 acceptance criteria, and the [proposed Slice 2 plan](SLICE_2_PLAN.md).
 
 ### Known issues
 
 | Issue | State |
 |---|---|
-| Login has no rate limit (section 7) | **Open.** Needed before the first deployment. Admin sign-ins reach the API from the web server's address, so limiting by client address needs the web server to pass it on |
+| Login has no rate limit (section 7) | **Open, priority 1.** Needed before the first deployment. Admin sign-ins reach the API from the web server's address, so limiting by client address needs the web server to pass it on |
 | Signing out removes the cookie but cannot revoke the token, which stays valid for up to 30 minutes | **Accepted for the MVP** |
 | `POST /auth/register` returned HTTP 500 on a fresh install | **Resolved in BE-3.** `bcrypt` 5 rejects passwords over 72 bytes, and `passlib` 1.7.4 hashes such a password as a self-test on first use. `passlib` was replaced, and integration tests cover registration and login |
-| `pip-audit` reports vulnerabilities in the pinned `starlette` (through FastAPI), `python-multipart` and `python-dotenv` | **Open.** Upgrade before the first deployment |
+| `pip-audit` reports vulnerabilities in the pinned `starlette` (through FastAPI), `python-multipart` and `python-dotenv` | **Open, priority 2.** 15 advisories at the closure review. Upgrade before the first deployment, and before uploads (BE-8) use `python-multipart` |
+| The login response is faster for an unknown email than for a wrong password, which reveals which accounts exist | **Open.** Proposed to fix with the rate limit |
 
 ### Slices 2 to 4 (refine before planning)
 
