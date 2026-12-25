@@ -6,3 +6,10 @@
 /backend/coverage.xml
 /backend/htmlcov/
 /backend/.env
+# Database backups contain password hashes
+*.dump
+
+# Environment files hold secrets; only the example is committed
+.env
+.env.*
+!.env.example
