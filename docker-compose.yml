@@ -48,5 +48,18 @@ services:
       timeout: 3s
       retries: 10
 
+  web:
+    build: ./frontend
+    volumes:
+      # Only the source is mounted, so node_modules stays the one built into the image
+      - ./frontend/src:/app/src
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
 volumes:
   postgres_data:
