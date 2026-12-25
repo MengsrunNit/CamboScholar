@@ -1,5 +1,4 @@
-version: "3.9"
-
+# Local development only. The credentials below are not for any deployed environment.
 services:
   db:
     image: postgres:16-alpine
@@ -8,9 +7,15 @@ services:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: camboscholar
     ports:
-      - "5432:5432"
+      # 5433 on the host avoids clashing with a locally installed PostgreSQL
+      - "127.0.0.1:5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d camboscholar"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
 
   backend:
     build: ./backend
@@ -18,12 +23,18 @@ services:
     volumes:
       - ./backend:/app
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
-      DATABASE_URL: postgresql://postgres:password@db:5432/camboscholar
-      SECRET_KEY: change-this-in-production
+      DATABASE_URL: postgresql+psycopg://postgres:password@db:5432/camboscholar
+      SECRET_KEY: local-development-only-secret
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
 volumes:
   postgres_data:

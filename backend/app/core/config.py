@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     DEBUG: bool = False
 
     # Database
-    DATABASE_URL: str = "mysql+pymysql://root:password@localhost:3306/camboscholar"
+    DATABASE_URL: str = "postgresql+psycopg://postgres:password@localhost:5433/camboscholar"
 
     # JWT
     SECRET_KEY: str = "change-this-secret-key-in-production"
