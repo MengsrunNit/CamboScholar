@@ -30,7 +30,7 @@
 | FR7 | Admins can manage categories, subjects, sources and licenses |
 | FR8 | Admins can publish and unpublish resources |
 
-**Non-functional:** Khmer and English content; mobile first; usable on slow connections; WCAG 2.1 AA as the accessibility target; only legally distributable material.
+**Non-functional:** Khmer and English content (the interface is English only for now, Khmer later); mobile first; usable on slow connections; WCAG 2.1 AA as the accessibility target; only legally distributable material.
 
 **Publish rule:** a resource can be published only if it has a title, a file, a category, a subject, at least one education level, a language, a source and a license that permits redistribution.
 
@@ -171,12 +171,12 @@ Delivery is **feature-driven**: each slice ships backend and frontend together a
 |---|---|---|---|---|---|
 | Done | One-command start, migrations | BE-1, BE-2 | | 6 | |
 | 0 | Authentication is safe and an admin exists | BE-3, BE-4, BE-5 | | 7 | 1 |
-| 1 | The product can be seen and an admin can sign in | | FND-1 to FND-8 | 29 | about 4 |
+| 1 | The product can be seen and an admin can sign in | | FND-1 to FND-8 | 27 | about 4 |
 | 2 | Students browse real resources | BE-6, BE-7, BE-10, BE-15 | FE-13 | 29 | about 4 |
 | 3 | Students read and download PDFs | BE-8, BE-9, BE-11 | FE-14 | 23 | about 3 |
-| 4 | Safe to launch | BE-12, BE-13, BE-14 | FE-10, FE-11, FE-12 | 21 | 3 |
+| 4 | Safe to launch | BE-12, BE-13, BE-14 | FE-10, FE-12 | 19 | 3 |
 
-**Estimate:** 109 points remain. At an assumed 7 points per 2-week sprint that is about 16 sprints, or 32 weeks. This is a planning guess until two or three sprints give a real velocity.
+**Estimate:** 105 points remain. At an assumed 7 points per 2-week sprint that is about 15 sprints, or 30 weeks. This is a planning guess until two or three sprints give a real velocity.
 
 **Admin screens:** sign-in (FND-7) and the dashboard layout (FND-8) are in Slice 1. Content management screens (FE-3 to FE-6) stay deferred, and content is loaded with an import script (BE-15).
 
@@ -190,7 +190,7 @@ Delivery is **feature-driven**: each slice ships backend and frontend together a
 
 **Launch criteria (proposed):** at least 50 licensed resources in both languages, a restore tested, and no open high-severity security issue.
 
-**After the MVP:** better search, EPUB, student accounts and bookmarks, then scholarship discovery.
+**After the MVP:** Khmer interface, better search, EPUB, student accounts and bookmarks, then scholarship discovery.
 
 ## 9. Sprint backlog
 
@@ -234,7 +234,6 @@ Slice 1 stories and their acceptance criteria are in the [frontend plan](FRONTEN
 | 4 | BE-13 | Deployment and monitoring | 5 |
 | 4 | BE-14 | Backup and restore | 3 |
 | 4 | FE-10 | Accessibility and mobile fixes | 5 |
-| 4 | FE-11 | Khmer translation review | 2 |
 | 4 | FE-12 | Takedown and about pages | 3 |
 
 ### Definition of done

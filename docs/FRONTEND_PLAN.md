@@ -35,7 +35,7 @@ The token never reaches browser JavaScript. Limits: there is no refresh token, s
 |---|---|
 | `next`, `react`, `react-dom` | Framework |
 | `typescript`, `tailwindcss`, `eslint` | Types, styling, lint |
-| `vitest` | Unit tests for filtering, localization and session logic |
+| `vitest` | Unit tests for filtering and session logic |
 | `@playwright/test`, `@axe-core/playwright` | Browser tests for sign-in and key pages; automated accessibility checks |
 
 Not included: component library, state manager, data-fetching library, form library, localization library. Add one only when a concrete need appears.
@@ -46,18 +46,18 @@ Exact versions are pinned at scaffold time. Next.js 16 needs Node 20.9 or later;
 
 | Route | Page | Contents |
 |---|---|---|
-| `/` | Redirect | To the preferred language, Khmer by default |
+| `/` | Redirect | To `/en` |
 | `/[locale]` | Home | Purpose, search box, subjects, education levels, recent resources |
 | `/[locale]/resources` | Library | Search, filters (subject, category, language, level), sort, results, pagination, empty state |
 | `/[locale]/resources/[slug]` | Resource detail | Title, description, author, level, language, source, license, attribution, file size; Read and Download disabled until Slice 3 |
 | `/[locale]/admin/login` | Admin sign-in | Email, password, error states |
 | `/[locale]/admin` | Dashboard | Sidebar or mobile menu, signed-in admin, sign-out, placeholder panels |
 
-`locale` is `km` or `en`. Also: not-found, loading and error states. Admin pages are not indexed by search engines.
+`locale` is `en` for now. Also: not-found, loading and error states. Admin pages are not indexed by search engines.
 
 ## 3. Design direction: a calm library
 
-The interface should feel trustworthy and quiet, so that the material stands out. Khmer is designed first, not adapted from English.
+The interface should feel trustworthy and quiet, so that the material stands out. The layout leaves room for Khmer, which needs more line height than English.
 
 | Element | Proposal |
 |---|---|
@@ -73,12 +73,17 @@ The interface should feel trustworthy and quiet, so that the material stands out
 
 Light theme only for the MVP.
 
-## 4. Localization
+## 4. Language
 
-- `[locale]` route segment, with typed dictionaries for `km` and `en`. A missing key fails the type check.
+The interface is **English only** for now. Khmer is added later.
+
+To keep that addition cheap:
+
+- Routes sit under a `[locale]` segment, with `en` as the only value.
+- Interface text comes from one typed English dictionary, not from strings inside components.
 - Numbers and dates use the built-in `Intl` APIs.
-- Interface text is translated. A resource's title and description stay in their own language, marked with `lang`.
-- Draft Khmer strings need review by a native speaker before launch.
+
+This covers interface text only. Resources can still be in Khmer, so the Khmer font stays, titles are marked with `lang`, and the language filter remains.
 
 ## 5. Component organization
 
@@ -93,8 +98,8 @@ frontend/src/
     auth/                login form, server actions, session
   components/
     ui/                  Button, Input, Select, Card, Badge, Pagination
-    layout/              Header, Footer, LanguageSwitcher, AdminShell
-  i18n/                  config, dictionaries
+    layout/              Header, Footer, AdminShell
+  i18n/                  config, English dictionary
   lib/                   API client, environment
 ```
 
@@ -108,23 +113,21 @@ Resource types follow the fields in section 4 of the MVP plan. Mock records are 
 |---|---|---|---|
 | FND-1 | Scaffold | 3 | `docker compose up` serves the web app and API; type check, lint, unit tests and build pass in CI; README updated |
 | FND-2 | Design system | 5 | Tokens in one place; UI components have hover, focus, disabled and error states; usable by keyboard; no sideways scroll at 360 px |
-| FND-3 | Localization | 3 | `/km` and `/en` work; switching keeps the current page and filters; `html lang` is correct; missing keys fail the build |
-| FND-4 | Home | 3 | Both languages; search goes to the library with the query; subject and level links apply filters |
+| FND-3 | Text foundation | 1 | Pages work under `/en`; `html lang` is correct; interface text comes from the dictionary |
+| FND-4 | Home | 3 | Search goes to the library with the query; subject and level links apply filters |
 | FND-5 | Library | 5 | Search and combined filters work on mock data; state is in the URL; reload and back keep it; empty state; unit tests for filtering |
 | FND-6 | Resource detail | 3 | Shows all listed fields; unknown slug gives 404; page title and description set; disabled actions explain why |
 | FND-7 | Admin sign-in | 5 | Admin can sign in and out; wrong password and non-admin are refused; signed-out and expired sessions redirect; cookie is `HttpOnly`; no token in browser storage; browser test against the real API |
 | FND-8 | Dashboard layout | 2 | Navigation works on phone and desktop; only admins reach it; unfinished areas are marked, with no fake figures |
 
-**Total:** 29 points, about 4 sprints at 7 points each.
+**Total:** 27 points, about 4 sprints at 7 points each.
 
-**For the whole slice:** automated accessibility checks show no serious issues on each page; a manual keyboard pass is done; Khmer text is checked on a real phone; initial JavaScript per public page is measured and recorded, with a target under 170 KB compressed; a sample-data notice is visible, and nothing is deployed publicly while the data is mock.
+**For the whole slice:** automated accessibility checks show no serious issues on each page; a manual keyboard pass is done; Khmer resource titles from the sample data are checked on a real phone; initial JavaScript per public page is measured and recorded, with a target under 170 KB compressed; a sample-data notice is visible, and nothing is deployed publicly while the data is mock.
 
 ## 7. Not in this slice
 
-Real catalogue API, file reading and download, upload and content management screens, student accounts, dark mode, favourites, analytics, scholarship features.
+Real catalogue API, file reading and download, upload and content management screens, student accounts, Khmer interface and language switcher, dark mode, favourites, analytics, scholarship features.
 
 ## 8. Decisions needed
 
-1. Is Khmer the default language?
-2. Does the calm library direction and palette feel right? Is there an existing logo or brand colour?
-3. Who reviews the Khmer text?
+Does the calm library direction and palette feel right? Is there an existing logo or brand colour?
