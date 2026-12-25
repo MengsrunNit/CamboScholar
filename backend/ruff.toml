@@ -1,0 +1,6 @@
+target-version = "py312"
+
+[lint]
+# Listed explicitly so that upgrading ruff does not change what CI enforces.
+# E4, E7, E9: import, statement and syntax errors. F: unused or undefined names.
+select = ["E4", "E7", "E9", "F"]
