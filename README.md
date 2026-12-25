@@ -34,6 +34,7 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirement.txt
 cp .env.example .env
+# set SECRET_KEY in .env, for example with: openssl rand -hex 32
 alembic upgrade head
 uvicorn main:app --reload
 ```

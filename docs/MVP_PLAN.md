@@ -220,9 +220,10 @@ Slices 0 and 1 are worked alternately. FE-1 does not depend on the backend.
 
 ### Known issues
 
-| Issue | State | Follow-up in BE-3 |
-|---|---|---|
-| `POST /auth/register` returned HTTP 500 on a fresh install. The log showed `passlib` failing to read the `bcrypt` version under an unpinned newer `bcrypt` | Worked around by pinning `bcrypt==4.0.1` | Confirm the root cause, replace `passlib`, add an integration test that registers and logs in, verify existing password hashes still work, remove the pin if no longer needed |
+| Issue | State |
+|---|---|
+| `POST /auth/register` returned HTTP 500 on a fresh install | **Resolved in BE-3.** `bcrypt` 5 rejects passwords over 72 bytes, and `passlib` 1.7.4 hashes such a password as a self-test on first use. `passlib` was replaced, and integration tests cover registration and login |
+| `pip-audit` reports vulnerabilities in the pinned `starlette` (through FastAPI), `python-multipart` and `python-dotenv` | **Open.** Upgrade before the first deployment |
 
 ### Slices 2 to 4 (refine before planning)
 

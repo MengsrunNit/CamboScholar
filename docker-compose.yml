@@ -25,6 +25,7 @@ services:
       - ./backend:/app
     environment:
       DATABASE_URL: postgresql+psycopg://postgres:password@db:5432/camboscholar
+      SECRET_KEY: local-development-only-secret-do-not-deploy
     depends_on:
       db:
         condition: service_healthy
@@ -38,7 +39,7 @@ services:
       - "127.0.0.1:8000:8000"
     environment:
       DATABASE_URL: postgresql+psycopg://postgres:password@db:5432/camboscholar
-      SECRET_KEY: local-development-only-secret
+      SECRET_KEY: local-development-only-secret-do-not-deploy
     depends_on:
       migrate:
         condition: service_completed_successfully
