@@ -205,11 +205,17 @@ These are planning guesses until two or three sprints give a real velocity.
 |---|---|---|---|
 | BE-1 | As a developer, I start the stack with one command | 3 | `docker compose up` on a clean clone serves a health check; README explains setup |
 | BE-2 | As a developer, I manage the schema with migrations | 3 | Alembic baseline builds PostgreSQL from empty; `create_all` removed |
-| BE-3 | As a maintainer, authentication uses safe dependencies | 3 | New hashing and JWT libraries; no start without `SECRET_KEY`; tests for login and invalid token |
+| BE-3 | As a maintainer, authentication uses safe dependencies | 3 | New hashing and JWT libraries; no start without `SECRET_KEY`; integration tests against PostgreSQL for register, login and invalid token; root cause of the registration 500 confirmed and covered (see Known issues) |
 | BE-4 | As an operator, I create an admin | 2 | Command creates an admin; `require_admin` returns 403 to others; registration off by default |
 | BE-5 | As a team, every change is tested | 2 | CI runs tests and lint on each pull request |
 | FE-1 | As a developer, I have a web app skeleton | 3 | Runs in compose; Khmer and English text render correctly |
 | FE-2 | As an admin, I sign in | 5 | Sign in and out; admin pages blocked when signed out |
+
+### Known issues
+
+| Issue | State | Follow-up in BE-3 |
+|---|---|---|
+| `POST /auth/register` returned HTTP 500 on a fresh install. The log showed `passlib` failing to read the `bcrypt` version under an unpinned newer `bcrypt` | Worked around by pinning `bcrypt==4.0.1` | Confirm the root cause, replace `passlib`, add an integration test that registers and logs in, verify existing password hashes still work, remove the pin if no longer needed |
 
 ### Later sprints (refine before planning)
 

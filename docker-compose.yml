@@ -17,6 +17,18 @@ services:
       timeout: 3s
       retries: 20
 
+  # Applies pending migrations, then exits. The backend starts only if this succeeds.
+  migrate:
+    build: ./backend
+    command: alembic upgrade head
+    volumes:
+      - ./backend:/app
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:password@db:5432/camboscholar
+    depends_on:
+      db:
+        condition: service_healthy
+
   backend:
     build: ./backend
     command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
@@ -28,8 +40,8 @@ services:
       DATABASE_URL: postgresql+psycopg://postgres:password@db:5432/camboscholar
       SECRET_KEY: local-development-only-secret
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
       interval: 5s
