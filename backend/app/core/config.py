@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+psycopg://postgres:password@localhost:5433/camboscholar"
 
     # JWT
-    SECRET_KEY: str = "change-this-secret-key-in-production"
+    SECRET_KEY: str  # required, no default
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
@@ -26,9 +26,20 @@ class Settings(BaseSettings):
         # Ensure async-compatible URL if needed (kept sync for simplicity)
         return v
 
+    @field_validator("SECRET_KEY")
+    @classmethod
+    def validate_secret_key(cls, v: str) -> str:
+        # Values that have been published in this repository
+        public = {"change-this-secret-key-in-production", "change-this-in-production"}
+        if v in public or len(v.encode()) < 32:
+            raise ValueError("SECRET_KEY must be a private random value of at least 32 bytes")
+        return v
+
     class Config:
         env_file = ".env"
         case_sensitive = True
+        # Keep rejected secrets out of error messages and logs
+        hide_input_in_errors = True
 
 
 settings = Settings()

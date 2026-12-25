@@ -36,6 +36,7 @@ app() {
   local db="$1"; shift
   docker run --rm --network "$ID" \
     -e DATABASE_URL="postgresql+psycopg://postgres:test@$ID-db:5432/$db" \
+    -e SECRET_KEY="migration-test-only-secret-0123456789" \
     "$IMAGE" "$@"
 }
 

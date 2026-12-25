@@ -1,9 +1,27 @@
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 
 from app.models.user import User
 from app.schemas.auth import RegisterRequest, LoginRequest, UpdateProfileRequest, ChangePasswordRequest
-from app.core.security import hash_password, verify_password, create_access_token
+from app.core.security import (
+    hash_password,
+    verify_password,
+    is_legacy_hash,
+    create_access_token,
+)
+
+
+def _commit_unique(db: Session) -> None:
+    """Commit, turning a lost race on a unique column into 409 instead of 500."""
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Email or username is already in use",
+        )
 
 
 def register_user(db: Session, data: RegisterRequest) -> User:
@@ -24,7 +42,7 @@ def register_user(db: Session, data: RegisterRequest) -> User:
         hashed_password=hash_password(data.password),
     )
     db.add(user)
-    db.commit()
+    _commit_unique(db)
     db.refresh(user)
     return user
 
@@ -42,6 +60,9 @@ def login_user(db: Session, data: LoginRequest) -> str:
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Account is deactivated",
         )
+    if is_legacy_hash(user.hashed_password):
+        user.hashed_password = hash_password(data.password)
+        db.commit()
     return create_access_token(subject=user.id)
 
 
@@ -55,7 +76,7 @@ def update_profile(db: Session, user: User, data: UpdateProfileRequest) -> User:
         user.username = data.username
     if data.full_name is not None:
         user.full_name = data.full_name
-    db.commit()
+    _commit_unique(db)
     db.refresh(user)
     return user
 

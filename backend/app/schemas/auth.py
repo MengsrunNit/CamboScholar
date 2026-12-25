@@ -4,6 +4,14 @@ from typing import Optional
 from app.models.user import UserRole
 
 
+def check_password_length(v: str) -> str:
+    if len(v) < 8:
+        raise ValueError("Password must be at least 8 characters")
+    if len(v) > 128:
+        raise ValueError("Password must be at most 128 characters")
+    return v
+
+
 class RegisterRequest(BaseModel):
     email: EmailStr
     username: str
@@ -22,9 +30,7 @@ class RegisterRequest(BaseModel):
     @field_validator("password")
     @classmethod
     def password_strength(cls, v: str) -> str:
-        if len(v) < 8:
-            raise ValueError("Password must be at least 8 characters")
-        return v
+        return check_password_length(v)
 
     @field_validator("full_name")
     @classmethod
@@ -89,6 +95,4 @@ class ChangePasswordRequest(BaseModel):
     @field_validator("new_password")
     @classmethod
     def password_strength(cls, v: str) -> str:
-        if len(v) < 8:
-            raise ValueError("Password must be at least 8 characters")
-        return v
+        return check_password_length(v)
