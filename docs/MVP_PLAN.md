@@ -181,7 +181,9 @@ The sprint numbers above are delivery slices, sized for about 13 points per trac
 
 These are planning guesses until two or three sprints give a real velocity.
 
-**Option to shorten:** if the founder is the only admin and is comfortable with a script, defer the admin screens (FE-2 to FE-5 and the publish flow in FE-6, about 25 points) and load content with a bulk import command. This needs a small backend story that is not yet estimated.
+**Scope cut (accepted):** the admin screens (FE-2 to FE-5 and the publish flow in FE-6) are deferred until someone other than the developer needs to manage content. Content is loaded with an import script, estimated roughly at 5 points. This brings the estimate to about 30 weeks. The frontend starts after the public read API works.
+
+**Sprint 1:** BE-1 and BE-2 (6 points). Goal: the app starts with one command on a clean machine. BE-3 follows and must be done before any deployment.
 
 **Working rhythm:** 2-week sprints, one short self-review and planning session, no standups. Keep one story in progress at a time. Pull only what fits the hours available.
 
