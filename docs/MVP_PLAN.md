@@ -10,7 +10,7 @@
 | D2 | Web UI | Next.js with TypeScript | Server-rendered public pages |
 | D3 | Registration | Public registration disabled | Admins are created by command line |
 | D4 | Storage | Cloudflare R2 | No egress fees; storage and requests are still billed beyond the free tier |
-| D5 | Team | Small, part-time | **Open:** how many people and how many hours a week |
+| D5 | Team | One developer | **Open:** hours a week |
 | D6 | Content | Founder-led | No outside contributions until quality and licensing standards exist |
 
 ## 1. Product requirements
@@ -173,18 +173,17 @@ Base path `/api/v1`.
 | 4 | Students can find, read and download on a phone | 13 | 13 |
 | 5 | The library is safe to launch | 11 | 13 |
 
-The sprint numbers above are delivery slices, sized for about 13 points per track. A part-time team will not finish one slice in 2 weeks. The total is 123 points (63 backend, 60 frontend):
+The sprint numbers above are delivery slices, sized for about 13 points per track. One part-time developer will not finish one slice in 2 weeks. The total is 123 points (63 backend, 60 frontend):
 
 | Capacity per 2-week sprint | Estimated duration |
 |---|---|
-| Two people, about 7 points each | About 20 weeks |
-| One person doing both, about 7 points | About 36 weeks |
+| One developer, about 7 points | About 36 weeks |
 
 These are planning guesses until two or three sprints give a real velocity.
 
 **Option to shorten:** if the founder is the only admin and is comfortable with a script, defer the admin screens (FE-2 to FE-5 and the publish flow in FE-6, about 25 points) and load content with a bulk import command. This needs a small backend story that is not yet estimated.
 
-**Working rhythm:** 2-week sprints, one combined review and planning session, written standups. Pull only what fits the hours available.
+**Working rhythm:** 2-week sprints, one short self-review and planning session, no standups. Keep one story in progress at a time. Pull only what fits the hours available.
 
 ### Content standard (founder, starts in Sprint 1)
 
@@ -235,5 +234,5 @@ Reviewed, tests passing in CI, migration included, API docs accurate, checked on
 | Too little licensed content | Owner (D6) starts permission requests in Sprint 1 |
 | Poor Khmer search | Test with real titles in Sprint 4, earlier if samples exist |
 | Large files on slow networks | Show file size, compress PDFs before upload, load pages progressively |
-| Part-time capacity | Confirm hours (D5) before committing dates; cut scope rather than quality |
+| Only one developer | Confirm hours (D5) before committing dates; cut scope rather than quality |
 | One person holds all content knowledge | Keep permissions and the content standard written down and shared |
