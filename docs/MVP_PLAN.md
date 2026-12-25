@@ -2,16 +2,16 @@
 
 **Status:** Draft for review. Nothing here is implemented.
 
-## 0. Decisions needed before Sprint 1
+## 0. Decisions
 
-| # | Question | Recommendation | Why |
+| # | Topic | Decision | Notes |
 |---|---|---|---|
-| D1 | PostgreSQL or MySQL? | PostgreSQL 16 | Already in docker-compose, has `pg_trgm` for substring search, and there is no data to migrate |
-| D2 | What builds the web UI? | Next.js (server-rendered) | Pages are indexable and load faster on slow phones. If nobody can own a frontend, use FastAPI templates with HTMX instead |
-| D3 | Keep public student registration? | Turn it off with a config flag | No MVP feature needs a student account, and storing data about minors adds risk |
-| D4 | Production file storage? | Cloudflare R2 | S3-compatible with no egress fees, which matters for a free download site |
-| D5 | Team and velocity? | Assumed: 1 backend, 1 frontend, 2-week sprints, about 13 points each | The roadmap depends on it |
-| D6 | Who supplies licensed content? | Name one owner now | Software without distributable material cannot launch |
+| D1 | Database | PostgreSQL | Its full-text search does not segment Khmer. See section 4 |
+| D2 | Web UI | Next.js with TypeScript | Server-rendered public pages |
+| D3 | Registration | Public registration disabled | Admins are created by command line |
+| D4 | Storage | Cloudflare R2 | No egress fees; storage and requests are still billed beyond the free tier |
+| D5 | Team | Small, part-time | **Open:** how many people and how many hours a week |
+| D6 | Content | Founder-led | No outside contributions until quality and licensing standards exist |
 
 ## 1. Product requirements
 
@@ -173,7 +173,24 @@ Base path `/api/v1`.
 | 4 | Students can find, read and download on a phone | 13 | 13 |
 | 5 | The library is safe to launch | 11 | 13 |
 
-About 10 weeks under the D5 assumption. Re-forecast after Sprint 2 using real velocity. Content collection runs in parallel from Sprint 1.
+The sprint numbers above are delivery slices, sized for about 13 points per track. A part-time team will not finish one slice in 2 weeks. The total is 123 points (63 backend, 60 frontend):
+
+| Capacity per 2-week sprint | Estimated duration |
+|---|---|
+| Two people, about 7 points each | About 20 weeks |
+| One person doing both, about 7 points | About 36 weeks |
+
+These are planning guesses until two or three sprints give a real velocity.
+
+**Option to shorten:** if the founder is the only admin and is comfortable with a script, defer the admin screens (FE-2 to FE-5 and the publish flow in FE-6, about 25 points) and load content with a bulk import command. This needs a small backend story that is not yet estimated.
+
+**Working rhythm:** 2-week sprints, one combined review and planning session, written standups. Pull only what fits the hours available.
+
+### Content standard (founder, starts in Sprint 1)
+
+- Record the source, license and proof of permission for every file before upload.
+- Do not publish anything whose redistribution right is unclear.
+- Check that the file is readable, complete and correctly labelled for language and level.
 
 **Launch criteria (proposed):** at least 50 licensed resources in both languages, a restore tested, and no open high-severity security issue.
 
@@ -218,4 +235,5 @@ Reviewed, tests passing in CI, migration included, API docs accurate, checked on
 | Too little licensed content | Owner (D6) starts permission requests in Sprint 1 |
 | Poor Khmer search | Test with real titles in Sprint 4, earlier if samples exist |
 | Large files on slow networks | Show file size, compress PDFs before upload, load pages progressively |
-| Frontend capacity | Settle D2 and D5 before committing dates |
+| Part-time capacity | Confirm hours (D5) before committing dates; cut scope rather than quality |
+| One person holds all content knowledge | Keep permissions and the content standard written down and shared |
