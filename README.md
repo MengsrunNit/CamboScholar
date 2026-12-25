@@ -64,6 +64,8 @@ npm ci
 npm run dev
 ```
 
+The interface is in English (`/en`) and Khmer (`/km`). Text lives in `frontend/src/i18n/en.ts` and `km.ts`; a key missing from either fails the type check. The Khmer text is a draft awaiting review. The component styleguide is at `/en/styleguide` in development.
+
 Checks, which CI also runs on each pull request that changes the frontend:
 
 ```bash
