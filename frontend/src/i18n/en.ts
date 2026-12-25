@@ -26,6 +26,17 @@ export const en = {
   resource: {
     sampleData: "Sample data: these resources are examples, not real materials.",
     languages: { km: "Khmer", en: "English", bilingual: "Khmer and English" },
+    back: "Back to the library",
+    author: "Author",
+    subject: "Subject",
+    category: "Type of material",
+    year: "Year",
+    added: "Added",
+    file: "File",
+    source: "Source",
+    attribution: "Attribution",
+    licence: "Licence",
+    readingLater: "Reading and downloading are not available yet.",
   },
   library: {
     title: "Library",

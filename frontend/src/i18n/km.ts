@@ -29,6 +29,17 @@ export const km: Dictionary = {
   resource: {
     sampleData: "ទិន្នន័យគំរូ៖ ឯកសារទាំងនេះគ្រាន់តែជាឧទាហរណ៍ មិនមែនជាឯកសារពិតទេ។",
     languages: { km: "ខ្មែរ", en: "អង់គ្លេស", bilingual: "ខ្មែរ និងអង់គ្លេស" },
+    back: "ត្រឡប់ទៅបណ្ណាល័យ",
+    author: "អ្នកនិពន្ធ",
+    subject: "មុខវិជ្ជា",
+    category: "ប្រភេទឯកសារ",
+    year: "ឆ្នាំ",
+    added: "បានបន្ថែម",
+    file: "ឯកសារ",
+    source: "ប្រភព",
+    attribution: "ការផ្តល់កិត្តិយស",
+    licence: "អាជ្ញាបណ្ណ",
+    readingLater: "មិនទាន់អាចអាន ឬទាញយកបាននៅឡើយទេ។",
   },
   library: {
     title: "បណ្ណាល័យ",

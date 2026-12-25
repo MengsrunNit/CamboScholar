@@ -74,6 +74,8 @@ export const mockResources: Resource[] = rows.map(
       category,
       subject,
       levels: [level],
+      source: "Sample source",
+      attribution: textLanguage === "km" ? "អ្នកនិពន្ធគំរូ" : "Sample Author",
       licence: "Sample licence",
       fileSizeBytes: 600_000 + ((index * 7) % 23) * 250_000,
       year: 2025 - ((index * 3) % 5),
