@@ -3,11 +3,10 @@ import { expect, test, type Page } from "@playwright/test";
 
 const cards = (page: Page) => page.locator("main h3");
 
-/** Opens the filter section on phones. On desktop the button is hidden and there is nothing to do */
+/** Opens the filter section, which starts closed */
 async function openFilters(page: Page) {
   const toggle = page.locator("[data-filter-toggle]");
   await toggle.waitFor({ state: "attached" });
-  if ((page.viewportSize()?.width ?? 0) >= 1024) return;
 
   // A click before the page is interactive does nothing, so repeat until it opens
   await expect(async () => {
@@ -40,6 +39,18 @@ for (const [shortcut, key, value] of [
     await expect(page.getByRole("checkbox", { name: shortcut, exact: true })).toBeChecked();
   });
 }
+
+test("filters stay out of the way until asked for", async ({ page }) => {
+  await page.goto("/en/resources");
+  const science = page.getByRole("checkbox", { name: "Science" });
+  await expect(science).toBeHidden();
+
+  await openFilters(page);
+  await expect(science).toBeVisible();
+
+  await page.locator("[data-filter-toggle]").click();
+  await expect(science).toBeHidden();
+});
 
 test("combined filters stay through reload and back", async ({ page }) => {
   await page.goto("/en/resources");

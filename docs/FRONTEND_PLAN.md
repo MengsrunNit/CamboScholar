@@ -87,7 +87,7 @@ Phone                        Desktop
 └──────────────────────┘     └────────────┴─────────────────────────────┘
 ```
 
-On phones the filters open in a panel. The library also has a loading state, an error state and an empty state that offers "Clear filters".
+Filters are hidden until the reader presses "Filters", on every screen size, and open above the results. This replaces the desktop sidebar in the sketch. The library also has a loading state, an error state and an empty state that offers "Clear filters".
 
 ## 4. Architecture
 

@@ -42,34 +42,34 @@ export function LibraryView({ locale, t, taxonomy, query, result }: Props) {
     <Form
       action={path}
       key={toSearchString(query)}
-      className="grid items-start gap-4 lg:grid-cols-[16rem_1fr] lg:gap-x-8"
+      className="flex flex-col gap-4"
     >
-      <div role="search" className="flex flex-col gap-2 sm:flex-row lg:col-start-2">
+      <div role="search" className="flex flex-col gap-2 sm:flex-row">
         <div className="flex-1">
           <SearchInput name="q" label={t.home.searchLabel} placeholder={t.home.searchPlaceholder} defaultValue={query.q} />
         </div>
         <Button type="submit">{t.home.searchButton}</Button>
       </div>
 
-      <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
-        <FilterPanel label={filters ? `${text.filters} (${filters})` : text.filters}>
-          <CheckboxGroup legend={t.home.subjects} name="subject" options={options(taxonomy.subjects)} defaultSelected={query.subject} />
-          <CheckboxGroup legend={t.home.categories} name="category" options={options(taxonomy.categories)} defaultSelected={query.category} />
-          <CheckboxGroup
-            legend={text.language}
-            name="language"
-            options={languageOptions.map((value) => ({ value, label: t.resource.languages[value] }))}
-            defaultSelected={query.language}
-          />
-          <CheckboxGroup legend={t.home.levels} name="level" options={options(taxonomy.levels)} defaultSelected={query.level} />
+      <FilterPanel label={filters ? `${text.filters} (${filters})` : text.filters}>
+        <CheckboxGroup legend={t.home.subjects} name="subject" options={options(taxonomy.subjects)} defaultSelected={query.subject} />
+        <CheckboxGroup legend={t.home.categories} name="category" options={options(taxonomy.categories)} defaultSelected={query.category} />
+        <CheckboxGroup
+          legend={text.language}
+          name="language"
+          options={languageOptions.map((value) => ({ value, label: t.resource.languages[value] }))}
+          defaultSelected={query.language}
+        />
+        <CheckboxGroup legend={t.home.levels} name="level" options={options(taxonomy.levels)} defaultSelected={query.level} />
+        <div className="col-span-full flex flex-wrap gap-2">
           <Button type="submit">{text.apply}</Button>
           <Link href={path} className={buttonStyles("text")}>
             {text.clear}
           </Link>
-        </FilterPanel>
-      </div>
+        </div>
+      </FilterPanel>
 
-      <div className="flex flex-col gap-4 lg:col-start-2">
+      <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <p role="status">{count}</p>
           <div className="flex items-end gap-2">
